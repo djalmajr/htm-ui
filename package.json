@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "name": "@zomme/shadcn-htm",
+  "scripts": {
+    "dev": "bunx serve ."
+  }
+}
