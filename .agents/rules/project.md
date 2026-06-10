@@ -37,7 +37,8 @@ This project has NO build step. All code runs directly in the browser as ES modu
 - Apps use the same stack: `htm/preact`, `preact-iso`, `@tailwindcss/browser@4`
 - Apps import components via `shadcn-htm/` importmap prefix
 - Each app has its own `index.html` with importmap and Tailwind config
-- Serve from monorepo root: `bunx serve .`
+- Serve from monorepo root: `bun run dev` (`bunx serve . -l 4123`) → `http://localhost:4123`. Fixed port avoids collisions.
+- [Portless](https://portless.dev) `shadcn.localhost`: the proxy binds `:80/:443` on the machine that owns the browser (Windows host for a WSL checkout), so it can't be driven from WSL — bridge host-side with `portless alias shadcn 4123`. When the proxy is local, `bun run dev:portless` (`portless shadcn bunx serve .`) runs the server under Portless directly.
 
 ## Testing
 

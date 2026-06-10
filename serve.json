@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/apps/site/**", "destination": "/apps/site/index.html" },
-    { "source": "/apps/todo/**", "destination": "/apps/todo/index.html" }
+    { "source": "/apps/todo/**", "destination": "/apps/todo/index.html" },
+    { "source": "/apps/docs/**", "destination": "/apps/docs/index.html" }
   ]
 }

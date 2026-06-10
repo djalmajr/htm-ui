@@ -30,7 +30,7 @@ export function HomePage() {
   "imports": {
     "shadcn-htm/": "https://esm.sh/shadcn-htm/",
     "clsx": "https://esm.sh/clsx@2",
-    "cva": "https://esm.sh/class-variance-authority@0.7",
+    "tailwind-merge": "https://esm.sh/tailwind-merge@3",
     "htm/preact": "https://esm.sh/htm@3/preact?external=preact",
     "preact": "https://esm.sh/preact@10",
     "preact/": "https://esm.sh/preact@10/"

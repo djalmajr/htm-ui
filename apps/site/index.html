@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>shadcn-htm — Buildless UI Components</title>
     <link rel="stylesheet" href="/packages/ui/theme.css">
+    <link rel="stylesheet" href="/packages/ui/ui.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script type="module" src="https://esm.run/@tailwindcss/browser@4"></script>
@@ -15,7 +16,7 @@
           "shadcn-htm": "/packages/ui/index.js",
           "shadcn-htm/": "/packages/ui/",
           "clsx": "https://esm.sh/clsx@2",
-          "cva": "https://esm.sh/class-variance-authority@0.7",
+          "tailwind-merge": "https://esm.sh/tailwind-merge@3",
           "htm/preact": "https://esm.sh/htm@3/preact?external=preact",
           "preact-iso": "https://esm.sh/preact-iso@2?external=preact",
           "preact": "https://esm.sh/preact@10",
@@ -48,11 +49,23 @@
         --color-border: var(--border);
         --color-input: var(--input);
         --color-ring: var(--ring);
-        --radius-sm: calc(var(--radius) * 0.6);
-        --radius-md: calc(var(--radius) * 0.8);
+        --color-chart-1: var(--chart-1);
+        --color-chart-2: var(--chart-2);
+        --color-chart-3: var(--chart-3);
+        --color-chart-4: var(--chart-4);
+        --color-chart-5: var(--chart-5);
+        --color-sidebar: var(--sidebar);
+        --color-sidebar-foreground: var(--sidebar-foreground);
+        --color-sidebar-primary: var(--sidebar-primary);
+        --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+        --color-sidebar-accent: var(--sidebar-accent);
+        --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+        --color-sidebar-border: var(--sidebar-border);
+        --color-sidebar-ring: var(--sidebar-ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
         --radius-lg: var(--radius);
-        --radius-xl: calc(var(--radius) * 1.4);
-        --radius-2xl: calc(var(--radius) * 1.8);
+        --radius-xl: calc(var(--radius) + 4px);
       }
 
       @layer base {

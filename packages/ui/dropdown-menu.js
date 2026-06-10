@@ -1,142 +1,131 @@
-import { html } from 'htm/preact'
-import { createContext } from 'preact'
-import { useContext, useState, useRef, useEffect, useCallback } from 'preact/hooks'
-import { cn } from './lib/utils.js'
+// DropdownMenu — delegates to <details>/<summary>. Closes on outside click via blur+timeout.
+// No JS positioning — menu appears below the trigger via absolute positioning.
+// Usage:
+//   <DropdownMenu>
+//     <DropdownMenuTrigger variant="outline">Options ▾</DropdownMenuTrigger>
+//     <DropdownMenuContent>
+//       <DropdownMenuLabel>Account</DropdownMenuLabel>
+//       <DropdownMenuItem>Profile</DropdownMenuItem>
+//       <DropdownMenuSeparator />
+//       <DropdownMenuItem>Logout</DropdownMenuItem>
+//     </DropdownMenuContent>
+//   </DropdownMenu>
 
-const DropdownMenuContext = createContext(null)
+import { html } from "htm/preact";
+import { cn } from "./lib/utils.js";
 
-function DropdownMenu({ children }) {
-  const [open, setOpen] = useState(false)
+export function DropdownMenu({ className = "", children, ...props }) {
+  // tabIndex + onBlur closes when focus is lost. setTimeout gives inner items
+  // a chance to receive the click before close.
   return html`
-    <${DropdownMenuContext.Provider} value=${{ open, setOpen }}>
-      <div class="relative inline-block">${children}</div>
-    </${DropdownMenuContext.Provider}>
-  `
-}
-
-function DropdownMenuTrigger({ asChild, className, children, ...props }) {
-  const ctx = useContext(DropdownMenuContext)
-  const handleClick = (e) => {
-    e.stopPropagation()
-    ctx?.setOpen((v) => !v)
-  }
-
-  if (asChild) {
-    return html`<span onClick=${handleClick}>${children}</span>`
-  }
-
-  return html`
-    <button
-      data-slot="dropdown-menu-trigger"
-      onClick=${handleClick}
-      class=${cn(className)}
+    <details
+      data-slot="dropdown-menu"
+      class=${cn("relative inline-block", className)}
+      onBlur=${(e) => {
+        const el = e.currentTarget;
+        setTimeout(() => {
+          if (!el.contains(document.activeElement)) el.removeAttribute("open");
+        }, 100);
+      }}
+      tabIndex=${-1}
       ...${props}
     >
       ${children}
-    </button>
-  `
+    </details>
+  `;
 }
 
-function DropdownMenuContent({ align = "end", className, children, ...props }) {
-  const ctx = useContext(DropdownMenuContext)
-  const ref = useRef(null)
+// DropdownMenuTrigger is the <summary> styled as a button.
+// Nesting a <button> inside <summary> is invalid per MDN; we style the summary
+// itself instead. Accepts variant/size like Button.
+const TRIGGER_BASE =
+  "list-none cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none [&::-webkit-details-marker]:hidden [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]";
 
-  const handleClickOutside = useCallback((e) => {
-    if (ref.current && !ref.current.parentElement.contains(e.target)) {
-      ctx?.setOpen(false)
-    }
-  }, [ctx])
+const TRIGGER_VARIANTS = {
+  default: "bg-primary text-primary-foreground hover:bg-primary/90",
+  destructive: "bg-destructive text-white hover:bg-destructive/90",
+  outline: "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
+  secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+  ghost: "hover:bg-accent hover:text-accent-foreground",
+  link: "text-primary underline-offset-4 hover:underline",
+};
 
-  const handleKeyDown = useCallback((e) => {
-    if (e.key === 'Escape') ctx?.setOpen(false)
-  }, [ctx])
+const TRIGGER_SIZES = {
+  default: "h-9 px-4 py-2 has-[>svg]:px-3",
+  sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
+  lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
+  icon: "size-9",
+};
 
-  useEffect(() => {
-    if (ctx?.open) {
-      document.addEventListener('click', handleClickOutside)
-      document.addEventListener('keydown', handleKeyDown)
-      return () => {
-        document.removeEventListener('click', handleClickOutside)
-        document.removeEventListener('keydown', handleKeyDown)
-      }
-    }
-  }, [ctx?.open, handleClickOutside, handleKeyDown])
+export function DropdownMenuTrigger({
+  variant = "default",
+  size = "default",
+  className = "",
+  children,
+  ...props
+}) {
+  return html`
+    <summary
+      data-slot="dropdown-menu-trigger"
+      class=${cn(TRIGGER_BASE, TRIGGER_VARIANTS[variant], TRIGGER_SIZES[size], className)}
+      ...${props}
+    >
+      ${children}
+    </summary>
+  `;
+}
 
-  if (!ctx?.open) return null
-
+export function DropdownMenuContent({ align = "start", className = "", children, ...props }) {
+  const alignClass = align === "end" ? "right-0" : "left-0";
   return html`
     <div
-      ref=${ref}
       data-slot="dropdown-menu-content"
       class=${cn(
-        "absolute z-50 mt-1 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
-        align === "end" ? "right-0" : "left-0",
-        className
+        "absolute top-full mt-1 z-50 min-w-[12rem] rounded-md border bg-popover text-popover-foreground shadow-md p-1",
+        alignClass,
+        className,
       )}
       ...${props}
     >
       ${children}
     </div>
-  `
+  `;
 }
 
-function DropdownMenuItem({ variant, className, onClick, children, ...props }) {
-  const ctx = useContext(DropdownMenuContext)
-  const handleClick = (e) => {
-    e.stopPropagation()
-    ctx?.setOpen(false)
-    onClick?.(e)
-  }
-
+export function DropdownMenuItem({ className = "", children, ...props }) {
   return html`
     <button
+      type="button"
       data-slot="dropdown-menu-item"
-      onClick=${handleClick}
       class=${cn(
-        "relative flex w-full cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors",
+        "w-full text-left flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none cursor-pointer",
         "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-        "disabled:pointer-events-none disabled:opacity-50",
-        "[&_iconify-icon]:text-[16px] [&_iconify-icon]:text-muted-foreground",
-        variant === "destructive" && "text-destructive hover:bg-destructive/10 hover:text-destructive focus:bg-destructive/10 focus:text-destructive [&_iconify-icon]:text-destructive",
-        className
+        className,
       )}
       ...${props}
     >
       ${children}
     </button>
-  `
+  `;
 }
 
-function DropdownMenuSeparator({ className, ...props }) {
-  return html`
-    <div
-      data-slot="dropdown-menu-separator"
-      class=${cn("-mx-1 my-1 h-px bg-border", className)}
-      ...${props}
-    />
-  `
-}
-
-function DropdownMenuLabel({ className, ...props }) {
+export function DropdownMenuLabel({ className = "", children, ...props }) {
   return html`
     <div
       data-slot="dropdown-menu-label"
       class=${cn("px-2 py-1.5 text-sm font-semibold", className)}
       ...${props}
-    />
-  `
+    >
+      ${children}
+    </div>
+  `;
 }
 
-function DropdownMenuGroup({ children }) {
-  return children
-}
-
-export {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuLabel,
-  DropdownMenuGroup,
+export function DropdownMenuSeparator({ className = "" }) {
+  return html`
+    <div
+      data-slot="dropdown-menu-separator"
+      class=${cn("-mx-1 my-1 h-px bg-border", className)}
+    ></div>
+  `;
 }

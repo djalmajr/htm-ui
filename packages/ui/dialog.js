@@ -1,90 +1,101 @@
-import { html } from 'htm/preact'
-import { useCallback, useEffect } from 'preact/hooks'
-import { cn } from './lib/utils.js'
+// Modal/Dialog — delegates to native <dialog> (HTML5).
+// Usage:
+//   <Dialog id="my-dialog">
+//     <DialogContent>
+//       <DialogTitle>Title</DialogTitle>
+//       <DialogDescription>...</DialogDescription>
+//       ...
+//       <DialogFooter><Button onClick=${closeDialog("my-dialog")}>OK<//></DialogFooter>
+//     </DialogContent>
+//   </Dialog>
+//   <Button onClick=${openDialog("my-dialog")}>Open</Button>
 
-function Dialog({ open, onOpenChange, children }) {
-  const handleKeyDown = useCallback((e) => {
-    if (e.key === 'Escape') onOpenChange?.(false)
-  }, [onOpenChange])
+import { html } from "htm/preact";
+import { cn } from "./lib/utils.js";
 
-  useEffect(() => {
-    if (open) {
-      document.addEventListener('keydown', handleKeyDown)
-      return () => document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [open, handleKeyDown])
+export const openDialog = (id) => () => document.getElementById(id)?.showModal();
+export const closeDialog = (id) => () => document.getElementById(id)?.close();
 
-  if (!open) return null
-  return children
-}
-
-function DialogContent({ className, onClose, children, ...props }) {
+export function Dialog({ id, className = "", dismissible = true, children, ...props }) {
+  const handleClick = (e) => {
+    if (dismissible && e.target === e.currentTarget) e.currentTarget.close();
+  };
   return html`
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-        data-slot="dialog-overlay"
-        class="fixed inset-0 z-50 bg-black/50"
-        onClick=${() => onClose?.()}
-      />
-      <div
-        data-slot="dialog-content"
-        class=${cn(
-          "relative z-50 grid w-full max-w-lg gap-4 rounded-lg border bg-background p-6 shadow-lg",
-          className
-        )}
-        ...${props}
-      >
-        ${children}
-        <button
-          onClick=${() => onClose?.()}
-          class="absolute right-4 top-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-        >
-          <iconify-icon icon="lucide:x" width=${16}></iconify-icon>
-          <span class="sr-only">Close</span>
-        </button>
-      </div>
-    </div>
-  `
+    <dialog
+      id=${id}
+      data-slot="dialog"
+      onClick=${handleClick}
+      class=${cn(
+        "bg-transparent p-0 m-auto backdrop:bg-black/50 backdrop:backdrop-blur-sm",
+        "open:flex items-center justify-center",
+        className,
+      )}
+      ...${props}
+    >
+      ${children}
+    </dialog>
+  `;
 }
 
-function DialogHeader({ className, ...props }) {
+export function DialogContent({ className = "", children, ...props }) {
+  return html`
+    <div
+      data-slot="dialog-content"
+      class=${cn(
+        "bg-background text-foreground rounded-lg border shadow-lg p-6 w-full max-w-md grid gap-4",
+        className,
+      )}
+      ...${props}
+    >
+      ${children}
+    </div>
+  `;
+}
+
+export function DialogHeader({ className = "", children, ...props }) {
   return html`
     <div
       data-slot="dialog-header"
-      class=${cn("flex flex-col gap-2 text-center sm:text-left", className)}
+      class=${cn("flex flex-col gap-1.5 text-left", className)}
       ...${props}
-    />
-  `
+    >
+      ${children}
+    </div>
+  `;
 }
 
-function DialogFooter({ className, ...props }) {
+export function DialogTitle({ className = "", children, ...props }) {
   return html`
-    <div
-      data-slot="dialog-footer"
-      class=${cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
-      ...${props}
-    />
-  `
-}
-
-function DialogTitle({ className, ...props }) {
-  return html`
-    <h3
+    <h2
       data-slot="dialog-title"
-      class=${cn("text-lg leading-none font-semibold tracking-tight", className)}
+      class=${cn("text-lg font-semibold leading-none", className)}
       ...${props}
-    />
-  `
+    >
+      ${children}
+    </h2>
+  `;
 }
 
-function DialogDescription({ className, ...props }) {
+export function DialogDescription({ className = "", children, ...props }) {
   return html`
     <p
       data-slot="dialog-description"
-      class=${cn("text-sm text-muted-foreground", className)}
+      class=${cn("text-muted-foreground text-sm", className)}
       ...${props}
-    />
-  `
+    >
+      ${children}
+    </p>
+  `;
 }
 
-export { Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription }
+export function DialogFooter({ className = "", children, ...props }) {
+  return html`
+    <div
+      data-slot="dialog-footer"
+      class=${cn("flex flex-col-reverse sm:flex-row sm:justify-end gap-2", className)}
+      ...${props}
+    >
+      ${children}
+    </div>
+  `;
+}

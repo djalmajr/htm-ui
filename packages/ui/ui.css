@@ -1,0 +1,31 @@
+/* shadcn-htm baseline CSS.                                                    */
+/* Only rules that can't be expressed as @tailwindcss/browser utility classes  */
+/* live here. Components style themselves with canonical Tailwind classes;     */
+/* link this once alongside theme.css.                                         */
+
+/* iconify-icon is inline by default — force inline-flex so it participates in  */
+/* flex gap and aligns properly inside buttons and other flex containers.       */
+iconify-icon {
+  display: inline-flex !important;
+  flex-shrink: 0;
+}
+
+/* Checkmark for [data-slot="checkbox"] — inlined SVG. Kept here (instead of a   */
+/* Tailwind arbitrary value) because @tailwindcss/browser doesn't reliably parse */
+/* data: URLs containing SVG markup.                                             */
+input[data-slot="checkbox"]:checked {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='white' d='M13.854 3.146a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L6.5 9.793l6.646-6.647a.5.5 0 0 1 .708 0z'/></svg>");
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Scrollbar helpers for internal scroll areas (sidebar, gallery panes). */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+.scrollbar-hidden {
+  scrollbar-width: none;
+}
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}

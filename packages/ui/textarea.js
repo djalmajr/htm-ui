@@ -1,19 +1,16 @@
-import { html } from 'htm/preact'
-import { cn } from './lib/utils.js'
+// shadcn/textarea.tsx
+import { html } from "htm/preact";
+import { cn } from "./lib/utils.js";
 
-function Textarea({ className, ...props }) {
+export function Textarea({ className = "", ...props }) {
   return html`
     <textarea
       data-slot="textarea"
       class=${cn(
-        "w-full min-h-[60px] rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none resize-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30",
-        "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
-        className
+        "border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 flex field-sizing-content min-h-16 w-full rounded-md border bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+        className,
       )}
       ...${props}
-    />
-  `
+    ></textarea>
+  `;
 }
-
-export { Textarea }

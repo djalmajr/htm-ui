@@ -1,11 +1,11 @@
 import { html } from "htm/preact"
 import { render } from "preact"
-import { useState, useCallback } from "preact/hooks"
+import { useState, useCallback, useEffect } from "preact/hooks"
 
 import { Button } from "shadcn-htm/button.js"
 import { Input } from "shadcn-htm/input.js"
 import { Badge } from "shadcn-htm/badge.js"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "shadcn-htm/tabs.js"
+import { TabsList, TabsTrigger } from "shadcn-htm/tabs.js"
 import { Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription } from "shadcn-htm/dialog.js"
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent,
@@ -46,7 +46,7 @@ function TodoItem({ todo, onToggle, onDelete, onEdit }) {
             Edit
           <//>
           <${DropdownMenuSeparator} />
-          <${DropdownMenuItem} variant="destructive" onClick=${() => onDelete(todo.id)}>
+          <${DropdownMenuItem} className="text-destructive hover:text-destructive" onClick=${() => onDelete(todo.id)}>
             <iconify-icon icon="lucide:trash-2"></iconify-icon>
             Delete
           <//>
@@ -89,6 +89,13 @@ function App() {
     setEditDialog(null)
   }, [editDialog, editText])
 
+  useEffect(() => {
+    const dialog = document.getElementById("edit-todo-dialog")
+    if (!dialog) return
+    if (editDialog) dialog.showModal()
+    else dialog.close()
+  }, [editDialog])
+
   const filtered = filter === "all" ? todos
     : filter === "active" ? todos.filter(t => !t.done)
     : todos.filter(t => t.done)
@@ -109,7 +116,7 @@ function App() {
           value=${input}
           onInput=${(e) => setInput(e.target.value)}
           placeholder="What needs to be done?"
-          class="flex-1"
+          className="flex-1"
         />
         <${Button} type="submit" disabled=${!input.trim()}>
           <iconify-icon icon="lucide:plus"></iconify-icon>
@@ -117,48 +124,43 @@ function App() {
         <//>
       </form>
 
-      <${Tabs} value=${filter} onValueChange=${setFilter}>
-        <div class="flex items-center justify-between">
-          <${TabsList}>
-            <${TabsTrigger} value="all">
-              All${' '}<${Badge} variant="secondary" class="ml-1">${todos.length}<//>
-            <//>
-            <${TabsTrigger} value="active">Active<//>
-            <${TabsTrigger} value="done">Done<//>
+      <div class="flex items-center justify-between">
+        <${TabsList}>
+          <${TabsTrigger} active=${filter === "all"} onClick=${() => setFilter("all")}>
+            All${' '}<${Badge} variant="secondary" className="ml-1">${todos.length}<//>
           <//>
-          ${doneCount > 0 && html`
-            <${Button}
-              variant="ghost"
-              size="sm"
-              onClick=${() => setTodos(prev => prev.filter(t => !t.done))}
-            >
-              Clear done
-            <//>
-          `}
-        </div>
-
-        <${TabsContent} value=${filter}>
-          <div class="space-y-2">
-            ${filtered.length === 0 && html`
-              <p class="py-8 text-center text-sm text-muted-foreground">
-                ${filter === "all" ? "No todos yet. Add one above!" : `No ${filter} todos.`}
-              </p>
-            `}
-            ${filtered.map(todo => html`
-              <${TodoItem}
-                key=${todo.id}
-                todo=${todo}
-                onToggle=${toggleTodo}
-                onDelete=${deleteTodo}
-                onEdit=${openEdit}
-              />
-            `)}
-          </div>
+          <${TabsTrigger} active=${filter === "active"} onClick=${() => setFilter("active")}>Active<//>
+          <${TabsTrigger} active=${filter === "done"} onClick=${() => setFilter("done")}>Done<//>
         <//>
-      <//>
+        ${doneCount > 0 && html`
+          <${Button}
+            variant="ghost"
+            size="sm"
+            onClick=${() => setTodos(prev => prev.filter(t => !t.done))}
+          >
+            Clear done
+          <//>
+        `}
+      </div>
+      <div class="space-y-2">
+        ${filtered.length === 0 && html`
+          <p class="py-8 text-center text-sm text-muted-foreground">
+            ${filter === "all" ? "No todos yet. Add one above!" : `No ${filter} todos.`}
+          </p>
+        `}
+        ${filtered.map(todo => html`
+          <${TodoItem}
+            key=${todo.id}
+            todo=${todo}
+            onToggle=${toggleTodo}
+            onDelete=${deleteTodo}
+            onEdit=${openEdit}
+          />
+        `)}
+      </div>
 
-      <${Dialog} open=${!!editDialog} onOpenChange=${(v) => !v && setEditDialog(null)}>
-        <${DialogContent} onClose=${() => setEditDialog(null)}>
+      <${Dialog} id="edit-todo-dialog" onClose=${() => setEditDialog(null)}>
+        <${DialogContent}>
           <${DialogHeader}>
             <${DialogTitle}>Edit todo<//>
             <${DialogDescription}>Update the todo text below.<//>

@@ -1,21 +1,24 @@
 {
   "name": "shadcn-htm",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
-    "./*": "./*"
+    "./*": "./*",
+    "./theme.css": "./theme.css",
+    "./ui.css": "./ui.css"
   },
   "files": [
     "*.js",
+    "*.css",
     "lib/"
   ],
   "peerDependencies": {
-    "class-variance-authority": "^0.7.0",
     "clsx": "^2.0.0",
     "htm": "^3.0.0",
-    "preact": "^10.0.0"
+    "preact": "^10.0.0",
+    "tailwind-merge": "^3.0.0"
   },
   "keywords": [
     "preact",

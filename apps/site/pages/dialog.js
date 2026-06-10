@@ -1,15 +1,11 @@
 import { html } from "htm/preact"
-import { useState } from "preact/hooks"
 import { Button } from "shadcn-htm/button.js"
 import { Input } from "shadcn-htm/input.js"
-import { Field } from "shadcn-htm/field.js"
-import { Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription } from "shadcn-htm/dialog.js"
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "shadcn-htm/sheet.js"
+import { Field, FieldLabel } from "shadcn-htm/field.js"
+import { Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, openDialog, closeDialog } from "shadcn-htm/dialog.js"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, openSheet, closeSheet } from "shadcn-htm/sheet.js"
 
 export function DialogPage() {
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const [sheetOpen, setSheetOpen] = useState(false)
-
   return html`
     <div class="space-y-8">
       <div class="space-y-2">
@@ -18,18 +14,18 @@ export function DialogPage() {
       </div>
 
       <div class="rounded-lg border bg-card p-4">
-        <pre class="text-sm font-mono"><code>import { Dialog, DialogContent, ... } from 'shadcn-htm/dialog.js'
-import { Sheet, SheetContent, ... } from 'shadcn-htm/sheet.js'</code></pre>
+        <pre class="text-sm font-mono"><code>import { Dialog, DialogContent, openDialog, closeDialog, ... } from 'shadcn-htm/dialog.js'
+import { Sheet, SheetContent, openSheet, closeSheet, ... } from 'shadcn-htm/sheet.js'</code></pre>
       </div>
 
       <div class="space-y-6">
         <div class="space-y-3">
           <h3 class="text-sm font-medium text-muted-foreground">Dialog</h3>
-          <${Button} variant="outline" onClick=${() => setDialogOpen(true)}>
+          <${Button} variant="outline" onClick=${openDialog("profile-dialog")}>
             Open Dialog
           <//>
-          <${Dialog} open=${dialogOpen} onOpenChange=${setDialogOpen}>
-            <${DialogContent} onClose=${() => setDialogOpen(false)}>
+          <${Dialog} id="profile-dialog">
+            <${DialogContent}>
               <${DialogHeader}>
                 <${DialogTitle}>Edit profile<//>
                 <${DialogDescription}>
@@ -37,16 +33,18 @@ import { Sheet, SheetContent, ... } from 'shadcn-htm/sheet.js'</code></pre>
                 <//>
               <//>
               <div class="space-y-4 py-2">
-                <${Field} label="Name">
+                <${Field}>
+                  <${FieldLabel}>Name<//>
                   <${Input} value="John Doe" />
                 <//>
-                <${Field} label="Username">
+                <${Field}>
+                  <${FieldLabel}>Username<//>
                   <${Input} value="@johndoe" />
                 <//>
               </div>
               <${DialogFooter}>
-                <${Button} variant="outline" onClick=${() => setDialogOpen(false)}>Cancel<//>
-                <${Button} onClick=${() => setDialogOpen(false)}>Save changes<//>
+                <${Button} variant="outline" onClick=${closeDialog("profile-dialog")}>Cancel<//>
+                <${Button} onClick=${closeDialog("profile-dialog")}>Save changes<//>
               <//>
             <//>
           <//>
@@ -54,11 +52,11 @@ import { Sheet, SheetContent, ... } from 'shadcn-htm/sheet.js'</code></pre>
 
         <div class="space-y-3">
           <h3 class="text-sm font-medium text-muted-foreground">Sheet</h3>
-          <${Button} variant="outline" onClick=${() => setSheetOpen(true)}>
+          <${Button} variant="outline" onClick=${openSheet("settings-sheet")}>
             Open Sheet
           <//>
-          <${Sheet} open=${sheetOpen} onOpenChange=${setSheetOpen}>
-            <${SheetContent} onClose=${() => setSheetOpen(false)}>
+          <${Sheet} id="settings-sheet">
+            <${SheetContent}>
               <${SheetHeader}>
                 <${SheetTitle}>Settings<//>
                 <${SheetDescription}>
@@ -66,10 +64,12 @@ import { Sheet, SheetContent, ... } from 'shadcn-htm/sheet.js'</code></pre>
                 <//>
               <//>
               <div class="space-y-4 py-4">
-                <${Field} label="Display name">
+                <${Field}>
+                  <${FieldLabel}>Display name<//>
                   <${Input} value="John Doe" />
                 <//>
-                <${Field} label="Bio">
+                <${Field}>
+                  <${FieldLabel}>Bio<//>
                   <${Input} value="I love coding" />
                 <//>
               </div>
