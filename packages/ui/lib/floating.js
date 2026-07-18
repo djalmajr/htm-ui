@@ -18,6 +18,19 @@ function collisionRectFor(trigger) {
   return { left, top, right, bottom, width: Math.max(0, right - left), height: Math.max(0, bottom - top) };
 }
 
+function fixedCoordinatesFor(content, left, top) {
+  content.style.position = "fixed";
+  const containingBlock = content.offsetParent;
+  if (!containingBlock) return { left, top };
+  const rect = containingBlock.getBoundingClientRect();
+  const scaleX = containingBlock.offsetWidth > 0 ? rect.width / containingBlock.offsetWidth : 1;
+  const scaleY = containingBlock.offsetHeight > 0 ? rect.height / containingBlock.offsetHeight : 1;
+  return {
+    left: (left - rect.left) / (scaleX || 1),
+    top: (top - rect.top) / (scaleY || 1),
+  };
+}
+
 export function setInitialFloatingPosition(content, trigger, { side = "bottom", align = "center", sideOffset = 4, alignOffset = 0 } = {}) {
   const triggerRect = trigger.getBoundingClientRect();
   const viewportWidth = document.documentElement.clientWidth;
@@ -79,12 +92,12 @@ export function positionFloatingContent(content, trigger, { side = "bottom", ali
   const maxTop = Math.max(minTop, collisionRect.bottom - contentRect.height - VIEWPORT_PADDING);
   left = Math.min(Math.max(left, minLeft), maxLeft);
   top = Math.min(Math.max(top, minTop), maxTop);
+  const fixedCoordinates = fixedCoordinatesFor(content, left, top);
   content.dataset.side = resolvedSide;
   content.dataset.align = logicalAlign;
-  content.style.position = "fixed";
   content.style.inset = "auto";
-  content.style.left = `${left}px`;
-  content.style.top = `${top}px`;
+  content.style.left = `${fixedCoordinates.left}px`;
+  content.style.top = `${fixedCoordinates.top}px`;
   content.style.right = "auto";
   content.style.bottom = "auto";
   content.style.margin = "0";
@@ -104,8 +117,9 @@ export function positionFloatingAtPoint(content, x, y, { offset = 4 } = {}) {
   const rect = content.getBoundingClientRect();
   const left = Math.min(Math.max(x + offset, VIEWPORT_PADDING), Math.max(VIEWPORT_PADDING, viewportWidth - rect.width - VIEWPORT_PADDING));
   const top = Math.min(Math.max(y + offset, VIEWPORT_PADDING), Math.max(VIEWPORT_PADDING, viewportHeight - rect.height - VIEWPORT_PADDING));
-  content.style.left = `${left}px`;
-  content.style.top = `${top}px`;
+  const fixedCoordinates = fixedCoordinatesFor(content, left, top);
+  content.style.left = `${fixedCoordinates.left}px`;
+  content.style.top = `${fixedCoordinates.top}px`;
   content.style.right = "auto";
   content.style.bottom = "auto";
   return { left, top };

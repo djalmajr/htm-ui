@@ -24,7 +24,8 @@ function Step({ n, title, children }) {
 const IMPORTMAP = `<script type="importmap">
 {
   "imports": {
-    "htm-ui/": "https://esm.sh/htm-ui/",
+    "htm-ui": "https://cdn.jsdelivr.net/gh/djalmajr/htm-ui@main/packages/ui/index.js",
+    "htm-ui/": "https://cdn.jsdelivr.net/gh/djalmajr/htm-ui@main/packages/ui/",
     "clsx": "https://esm.sh/clsx@2",
     "tailwind-merge": "https://esm.sh/tailwind-merge@3",
     "htm/preact": "https://esm.sh/htm@3/preact?external=preact",
@@ -36,8 +37,8 @@ const IMPORTMAP = `<script type="importmap">
 
 const HEAD = `<script type="module" src="https://esm.run/@tailwindcss/browser@4"></script>
 <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2/dist/iconify-icon.min.js"></script>
-<link rel="stylesheet" href="/packages/ui/theme.css">
-<link rel="stylesheet" href="/packages/ui/ui.css">`;
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/djalmajr/htm-ui@main/packages/ui/theme.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/djalmajr/htm-ui@main/packages/ui/ui.css">`;
 
 const USAGE = `import { html, render } from 'htm/preact'
 import { Button } from 'htm-ui/button.js'
@@ -56,7 +57,7 @@ export function InstallationPage() {
         </div>
 
         <${Step} n=${1} title="Add the importmap">
-          <p class="text-sm text-muted-foreground">In your HTML <code>&lt;head&gt;</code>, map the bare specifiers to a CDN (esm.sh) or to local files.</p>
+          <p class="text-sm text-muted-foreground">In your HTML <code>&lt;head&gt;</code>, map HTM UI to its verified GitHub Pages modules and runtime dependencies to esm.sh, or use explicit local files.</p>
           <${CodeBlock}>${IMPORTMAP}<//>
         <//>
 
