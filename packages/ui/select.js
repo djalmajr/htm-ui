@@ -1,4 +1,4 @@
-// shadcn/select — visual wrapper around native <select> (zero JS, accessible,
+// HTM UI/select — visual wrapper around native <select> (zero JS, accessible,
 // supports search-as-you-type, mobile native picker). For a rich, styleable menu,
 // use DropdownMenu.
 import { html } from "htm/preact";

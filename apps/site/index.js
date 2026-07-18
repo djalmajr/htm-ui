@@ -27,7 +27,7 @@ function Sidebar() {
     <aside class="w-56 shrink-0 border-r p-4 overflow-y-auto">
       <a href="/apps/site/" class="flex items-center gap-2 mb-6 font-bold text-lg">
         <iconify-icon icon="lucide:blocks" width=${20}></iconify-icon>
-        shadcn-htm
+        HTM UI
       </a>
       <nav class="flex flex-col gap-0.5">
         <p class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2 mt-2">Getting Started</p>

@@ -1,5 +1,7 @@
-// shadcn/navigation-menu — horizontal menu with submenus revealed via :hover/:focus-within.
+// HTM UI/navigation-menu — horizontal menu with submenus revealed via :hover/:focus-within.
 import { html } from "htm/preact";
+import { useEffect, useRef } from "preact/hooks";
+import { positionFloatingContent } from "./lib/floating.js";
 import { cn } from "./lib/utils.js";
 
 export function NavigationMenu({ className = "", children, ...props }) {
@@ -55,12 +57,32 @@ export function NavigationMenuTrigger({ className = "", children, ...props }) {
   `;
 }
 
-export function NavigationMenuContent({ className = "", children, ...props }) {
+export function NavigationMenuContent({ side = "bottom", align = "start", className = "", children, ...props }) {
+  const contentRef = useRef(null);
+  useEffect(() => {
+    const content = contentRef.current;
+    const item = content?.closest('[data-slot="navigation-menu-item"]');
+    const trigger = item?.querySelector('[data-slot="navigation-menu-trigger"]');
+    if (!content || !item || !trigger) return;
+    const position = () => positionFloatingContent(content, trigger, { side, align, sideOffset: 4 });
+    const handleViewportChange = () => position();
+    item.addEventListener("pointerenter", position);
+    item.addEventListener("focusin", position);
+    window.addEventListener("resize", handleViewportChange);
+    window.addEventListener("scroll", handleViewportChange, true);
+    return () => {
+      item.removeEventListener("pointerenter", position);
+      item.removeEventListener("focusin", position);
+      window.removeEventListener("resize", handleViewportChange);
+      window.removeEventListener("scroll", handleViewportChange, true);
+    };
+  }, [side, align]);
   return html`
     <div
+      ref=${contentRef}
       data-slot="navigation-menu-content"
       class=${cn(
-        "absolute top-full left-0 mt-1 z-50 w-max rounded-md border bg-popover text-popover-foreground shadow-md p-2",
+        "fixed z-50 max-h-[calc(100vh-1rem)] max-w-[calc(100vw-1rem)] w-max overflow-auto rounded-md border bg-popover p-2 text-popover-foreground shadow-md",
         "opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity",
         className,
       )}

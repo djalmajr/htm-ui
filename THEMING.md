@@ -1,6 +1,6 @@
 # Theming
 
-shadcn-htm is fully buildless, so theming is just CSS custom properties plus one Tailwind block per app. There are no config files to recompile.
+HTM UI is fully buildless, so theming is just CSS custom properties plus one Tailwind block per app. There are no config files to recompile.
 
 ## How it fits together
 

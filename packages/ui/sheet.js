@@ -1,4 +1,4 @@
-// shadcn/sheet — visual alias for Drawer. Same <dialog>-with-slide implementation.
+// HTM UI/sheet — visual alias for Drawer. Same <dialog>-with-slide implementation.
 export {
   Drawer as Sheet,
   DrawerContent as SheetContent,

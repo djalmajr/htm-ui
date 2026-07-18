@@ -1,4 +1,4 @@
-// shadcn/input-group.tsx — input with addons (icons, prefixes, suffixes, kbd).
+// HTM UI/input-group.js — input with addons (icons, prefixes, suffixes, kbd).
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

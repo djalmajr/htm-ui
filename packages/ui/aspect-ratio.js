@@ -1,4 +1,4 @@
-// shadcn/aspect-ratio.tsx — uses `aspect-(--ratio)` via Tailwind.
+// HTM UI/aspect-ratio.js — uses `aspect-(--ratio)` via Tailwind.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

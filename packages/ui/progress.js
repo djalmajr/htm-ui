@@ -1,4 +1,4 @@
-// shadcn/progress — styled native <progress>.
+// HTM UI/progress — styled native <progress>.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

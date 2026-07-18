@@ -1,5 +1,5 @@
-// DropdownMenu — delegates to <details>/<summary>. Closes on outside click via blur+timeout.
-// No JS positioning — menu appears below the trigger via absolute positioning.
+// DropdownMenu — delegates open/close state to <details>/<summary> and uses
+// collision-aware fixed positioning so content stays inside the viewport.
 // Usage:
 //   <DropdownMenu>
 //     <DropdownMenuTrigger variant="outline">Options ▾</DropdownMenuTrigger>
@@ -12,13 +12,36 @@
 //   </DropdownMenu>
 
 import { html } from "htm/preact";
+import { useEffect, useRef } from "preact/hooks";
+import { positionFloatingContent } from "./lib/floating.js";
 import { cn } from "./lib/utils.js";
 
-export function DropdownMenu({ className = "", children, ...props }) {
+export function DropdownMenu({ className = "", children, onToggle, ...props }) {
+  const menuRef = useRef(null);
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    const handlePointerDown = (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.removeAttribute("open");
+    };
+    const handleKeyDown = (event) => {
+      if (event.key !== "Escape" || !menu.open) return;
+      event.preventDefault();
+      menu.removeAttribute("open");
+      menu.querySelector('[data-slot="dropdown-menu-trigger"]')?.focus();
+    };
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown, true);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
   // tabIndex + onBlur closes when focus is lost. setTimeout gives inner items
   // a chance to receive the click before close.
   return html`
     <details
+      ref=${menuRef}
       data-slot="dropdown-menu"
       class=${cn("relative inline-block", className)}
       onBlur=${(e) => {
@@ -29,6 +52,14 @@ export function DropdownMenu({ className = "", children, ...props }) {
       }}
       tabIndex=${-1}
       ...${props}
+      onToggle=${(event) => {
+        if (event.currentTarget.open) {
+          document.querySelectorAll('details[data-slot="dropdown-menu"][open]').forEach((menu) => {
+            if (menu !== event.currentTarget) menu.removeAttribute("open");
+          });
+        }
+        onToggle?.(event);
+      }}
     >
       ${children}
     </details>
@@ -75,14 +106,39 @@ export function DropdownMenuTrigger({
   `;
 }
 
-export function DropdownMenuContent({ align = "start", className = "", children, ...props }) {
-  const alignClass = align === "end" ? "right-0" : "left-0";
+export function DropdownMenuContent({ side = "bottom", align = "start", sideOffset = 4, alignOffset = 0, className = "", children, ...props }) {
+  const contentRef = useRef(null);
+  useEffect(() => {
+    const content = contentRef.current;
+    const menu = content?.closest('details[data-slot="dropdown-menu"]');
+    const trigger = menu?.querySelector('[data-slot="dropdown-menu-trigger"]');
+    if (!content || !menu || !trigger) return;
+    let animationFrame;
+    const position = () => positionFloatingContent(content, trigger, { side, align, sideOffset: Number(sideOffset), alignOffset: Number(alignOffset) });
+    const handleToggle = () => {
+      if (!menu.open) return;
+      position();
+      animationFrame = requestAnimationFrame(position);
+    };
+    const handleViewportChange = () => {
+      if (menu.open) position();
+    };
+    menu.addEventListener("toggle", handleToggle);
+    window.addEventListener("resize", handleViewportChange);
+    window.addEventListener("scroll", handleViewportChange, true);
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      menu.removeEventListener("toggle", handleToggle);
+      window.removeEventListener("resize", handleViewportChange);
+      window.removeEventListener("scroll", handleViewportChange, true);
+    };
+  }, [side, align, sideOffset, alignOffset]);
   return html`
     <div
+      ref=${contentRef}
       data-slot="dropdown-menu-content"
       class=${cn(
-        "absolute top-full mt-1 z-50 min-w-[12rem] rounded-md border bg-popover text-popover-foreground shadow-md p-1",
-        alignClass,
+        "fixed z-50 max-h-[calc(100vh-1rem)] max-w-[calc(100vw-1rem)] min-w-[12rem] overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
         className,
       )}
       ...${props}
@@ -92,16 +148,20 @@ export function DropdownMenuContent({ align = "start", className = "", children,
   `;
 }
 
-export function DropdownMenuItem({ className = "", children, ...props }) {
+export function DropdownMenuItem({ className = "", children, onClick, ...props }) {
   return html`
     <button
       type="button"
       data-slot="dropdown-menu-item"
       class=${cn(
-        "w-full text-left flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none cursor-pointer",
+        "flex h-9 w-full cursor-pointer items-center gap-2 rounded-sm px-2 text-left text-sm outline-none",
         "hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
         className,
       )}
+      onClick=${(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) event.currentTarget.closest('details[data-slot="dropdown-menu"]')?.removeAttribute("open");
+      }}
       ...${props}
     >
       ${children}

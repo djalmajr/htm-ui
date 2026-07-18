@@ -1,7 +1,7 @@
 import { html } from "htm/preact";
 import { useState } from "preact/hooks";
-import { Button } from "shadcn-htm/button.js";
-import { Icon } from "shadcn-htm/icon.js";
+import { Button } from "htm-ui/button.js";
+import { Icon } from "htm-ui/icon.js";
 
 function CodeBlock({ children }) {
   return html`

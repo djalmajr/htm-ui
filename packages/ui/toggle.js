@@ -1,5 +1,6 @@
-// shadcn/toggle — button with data-state on/off.
+// HTM UI/toggle — button with data-state on/off.
 import { html } from "htm/preact";
+import { useState } from "preact/hooks";
 import { cn } from "./lib/utils.js";
 
 const TOGGLE_VARIANTS = {
@@ -14,19 +15,24 @@ const TOGGLE_SIZES = {
 };
 
 export function Toggle({
-  pressed = false,
+  pressed,
+  defaultPressed = false,
+  onPressedChange,
+  onClick,
   variant = "default",
   size = "default",
   className = "",
   children,
   ...props
 }) {
+  const [internalPressed, setInternalPressed] = useState(defaultPressed);
+  const currentPressed = pressed !== undefined ? pressed : internalPressed;
   return html`
     <button
       type="button"
       data-slot="toggle"
-      data-state=${pressed ? "on" : "off"}
-      aria-pressed=${pressed}
+      data-state=${currentPressed ? "on" : "off"}
+      aria-pressed=${props.role === "radio" ? undefined : currentPressed}
       class=${cn(
         "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors",
         "hover:bg-muted hover:text-muted-foreground",
@@ -37,6 +43,12 @@ export function Toggle({
         TOGGLE_SIZES[size],
         className,
       )}
+      onClick=${(event) => {
+        const nextPressed = !currentPressed;
+        if (pressed === undefined) setInternalPressed(nextPressed);
+        onPressedChange?.(nextPressed);
+        onClick?.(event);
+      }}
       ...${props}
     >
       ${children}

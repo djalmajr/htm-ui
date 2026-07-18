@@ -1,4 +1,4 @@
-// shadcn/spinner — iconify-icon with animate-spin.
+// HTM UI/spinner — iconify-icon with animate-spin.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

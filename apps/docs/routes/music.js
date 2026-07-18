@@ -1,12 +1,13 @@
 // Demo inspired by https://ui.shadcn.com/examples/music
-// Showcases: album cards, playlists sidebar, tabs (visual), tooltip.
+// Showcases: album cards, tabs (visual), and tooltip.
 
 import { html } from "htm/preact";
-import { Button } from "shadcn-htm/button.js";
-import { Icon } from "shadcn-htm/icon.js";
-import { Separator } from "shadcn-htm/separator.js";
-import { TabsList, TabsTrigger } from "shadcn-htm/tabs.js";
-import { Tooltip } from "shadcn-htm/tooltip.js";
+import { Button } from "htm-ui/button.js";
+import { Icon } from "htm-ui/icon.js";
+import { ScrollArea } from "htm-ui/scroll-area.js";
+import { Separator } from "htm-ui/separator.js";
+import { TabsList, TabsTrigger } from "htm-ui/tabs.js";
+import { Tooltip } from "htm-ui/tooltip.js";
 
 const ALBUMS = [
   { title: "React Rendezvous", artist: "Ethan Byte", color: "from-red-500 to-orange-500" },
@@ -19,7 +20,7 @@ const ALBUMS = [
 
 function AlbumCard({ album }) {
   return html`
-    <div class="space-y-3">
+    <div class="flex flex-col gap-3">
       <${Tooltip} content="Play preview" side="top">
         <div
           class=${`relative aspect-square w-full rounded-md overflow-hidden bg-gradient-to-br ${album.color} shadow-md cursor-pointer group`}
@@ -37,67 +38,10 @@ function AlbumCard({ album }) {
   `;
 }
 
-function PlaylistsSidebar() {
-  const playlists = [
-    "Recently Added", "Recently Played", "Top Songs", "Top Albums",
-    "Top Artists", "Logic Discography", "Bedtime Beats", "Feeling Happy",
-    "I miss Y2K Pop", "Runtober", "Mellow Days", "Eternal Sunshine",
-  ];
-  return html`
-    <aside class="w-[200px] shrink-0 border-r p-4 space-y-4 overflow-y-auto scrollbar-hidden">
-      <div>
-        <h3 class="text-xs font-semibold uppercase text-muted-foreground tracking-wide px-2 mb-2">Discover</h3>
-        <nav class="space-y-1 text-sm">
-          <a class="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-accent">
-            <${Icon} icon="lucide:list-music" />Listen Now
-          </a>
-          <a class="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-accent bg-accent">
-            <${Icon} icon="lucide:layout-grid" />Browse
-          </a>
-          <a class="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-accent">
-            <${Icon} icon="lucide:radio" />Radio
-          </a>
-        </nav>
-      </div>
-      <${Separator} />
-      <div>
-        <h3 class="text-xs font-semibold uppercase text-muted-foreground tracking-wide px-2 mb-2">Library</h3>
-        <nav class="space-y-1 text-sm">
-          <a class="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-accent">
-            <${Icon} icon="lucide:library" />Playlists
-          </a>
-          <a class="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-accent">
-            <${Icon} icon="lucide:music" />Songs
-          </a>
-          <a class="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-accent">
-            <${Icon} icon="lucide:user" />Artists
-          </a>
-        </nav>
-      </div>
-      <${Separator} />
-      <div>
-        <h3 class="text-xs font-semibold uppercase text-muted-foreground tracking-wide px-2 mb-2">Playlists</h3>
-        <nav class="space-y-0.5 text-sm">
-          ${playlists.map(
-            (name) => html`
-              <a key=${name} class="flex items-center gap-2 px-2 py-1 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground">
-                <${Icon} icon="lucide:list-music" size=${14} />${name}
-              </a>
-            `,
-          )}
-        </nav>
-      </div>
-    </aside>
-  `;
-}
-
 export function MusicPage() {
   return html`
-    <div class="flex flex-1 w-full h-full overflow-hidden">
-      <${PlaylistsSidebar} />
-
-      <div class="flex-1 overflow-y-auto p-6 space-y-6">
-        <div class="flex items-center justify-between">
+    <${ScrollArea} className="flex h-full w-full flex-1 flex-col gap-6 p-6">
+        <div class="flex flex-col gap-3 @sm:flex-row @sm:items-center @sm:justify-between">
           <${TabsList}>
             <${TabsTrigger} active=${true}>Music<//>
             <${TabsTrigger}>Podcasts<//>
@@ -114,7 +58,7 @@ export function MusicPage() {
           <p class="text-muted-foreground text-sm mt-1">Top picks for you. Updated daily.</p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+        <div class="grid grid-cols-1 gap-4 @sm:grid-cols-2 @2xl:grid-cols-3 @3xl:grid-cols-4">
           ${ALBUMS.map((album) => html`<${AlbumCard} key=${album.title} album=${album} />`)}
         </div>
 
@@ -125,10 +69,9 @@ export function MusicPage() {
           <p class="text-muted-foreground text-sm mt-1">Your personal playlists. Updated daily.</p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 gap-4 @sm:grid-cols-2 @2xl:grid-cols-3 @3xl:grid-cols-4">
           ${ALBUMS.slice(0, 4).map((album) => html`<${AlbumCard} key=${album.title} album=${album} />`)}
         </div>
-      </div>
-    </div>
+    <//>
   `;
 }

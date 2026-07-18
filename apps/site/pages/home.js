@@ -1,13 +1,13 @@
 import { html } from "htm/preact"
-import { Button } from "shadcn-htm/button.js"
-import { Badge } from "shadcn-htm/badge.js"
+import { Button } from "htm-ui/button.js"
+import { Badge } from "htm-ui/badge.js"
 
 export function HomePage() {
   return html`
     <div class="space-y-8">
       <div class="space-y-2">
         <${Badge} variant="secondary">v0.1.0<//>
-        <h1 class="text-4xl font-extrabold tracking-tight">shadcn-htm</h1>
+        <h1 class="text-4xl font-extrabold tracking-tight">HTM UI</h1>
         <p class="text-lg text-muted-foreground">
           Beautifully designed components built with Preact + htm. No build step required.
         </p>
@@ -16,8 +16,8 @@ export function HomePage() {
       <div class="space-y-4">
         <h2 class="text-2xl font-bold tracking-tight">What is this?</h2>
         <p class="text-muted-foreground leading-relaxed">
-          A port of <a href="https://ui.shadcn.com" class="underline underline-offset-4 font-medium text-foreground" target="_blank">shadcn/ui</a> components
-          for the buildless web. Uses <code class="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">htm/preact</code> for JSX-like
+          A standalone component library for the buildless web, inspired by established open-source UI conventions.
+          Uses <code class="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">htm/preact</code> for JSX-like
           syntax in tagged template literals — no transpilation, no bundler, no node_modules.
         </p>
       </div>
@@ -28,7 +28,7 @@ export function HomePage() {
           <pre class="text-sm font-mono overflow-x-auto"><code>${`<script type="importmap">
 {
   "imports": {
-    "shadcn-htm/": "https://esm.sh/shadcn-htm/",
+    "htm-ui/": "https://esm.sh/htm-ui/",
     "clsx": "https://esm.sh/clsx@2",
     "tailwind-merge": "https://esm.sh/tailwind-merge@3",
     "htm/preact": "https://esm.sh/htm@3/preact?external=preact",
@@ -41,7 +41,7 @@ export function HomePage() {
 
         <div class="rounded-lg border bg-card p-4">
           <pre class="text-sm font-mono overflow-x-auto"><code>${`import { html } from 'htm/preact'
-import { Button } from 'shadcn-htm/button.js'
+import { Button } from 'htm-ui/button.js'
 
 function App() {
   return html\`<\${Button} variant="outline">Click me<//>\`

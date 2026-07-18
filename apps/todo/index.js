@@ -2,15 +2,15 @@ import { html } from "htm/preact"
 import { render } from "preact"
 import { useState, useCallback, useEffect } from "preact/hooks"
 
-import { Button } from "shadcn-htm/button.js"
-import { Input } from "shadcn-htm/input.js"
-import { Badge } from "shadcn-htm/badge.js"
-import { TabsList, TabsTrigger } from "shadcn-htm/tabs.js"
-import { Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription } from "shadcn-htm/dialog.js"
+import { Button } from "htm-ui/button.js"
+import { Input } from "htm-ui/input.js"
+import { Badge } from "htm-ui/badge.js"
+import { TabsList, TabsTrigger } from "htm-ui/tabs.js"
+import { Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription } from "htm-ui/dialog.js"
 import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent,
   DropdownMenuItem, DropdownMenuSeparator
-} from "shadcn-htm/dropdown-menu.js"
+} from "htm-ui/dropdown-menu.js"
 
 let nextId = 4
 

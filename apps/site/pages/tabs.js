@@ -1,9 +1,9 @@
 import { html } from "htm/preact"
 import { useState } from "preact/hooks"
-import { Input } from "shadcn-htm/input.js"
-import { Field, FieldLabel } from "shadcn-htm/field.js"
-import { Button } from "shadcn-htm/button.js"
-import { TabsList, TabsTrigger } from "shadcn-htm/tabs.js"
+import { Input } from "htm-ui/input.js"
+import { Field, FieldLabel } from "htm-ui/field.js"
+import { Button } from "htm-ui/button.js"
+import { TabsList, TabsTrigger } from "htm-ui/tabs.js"
 
 export function TabsPage() {
   const [tab, setTab] = useState("account")
@@ -14,7 +14,7 @@ export function TabsPage() {
         <p class="text-muted-foreground">A set of layered sections of content, known as tab panels.</p>
       </div>
       <div class="rounded-lg border bg-card p-4">
-        <pre class="text-sm font-mono"><code>import { TabsList, TabsTrigger } from 'shadcn-htm/tabs.js'</code></pre>
+        <pre class="text-sm font-mono"><code>import { TabsList, TabsTrigger } from 'htm-ui/tabs.js'</code></pre>
       </div>
       <div class="space-y-3 max-w-md">
         <h3 class="text-sm font-medium text-muted-foreground">Default</h3>

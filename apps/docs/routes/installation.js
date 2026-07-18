@@ -1,5 +1,5 @@
 import { html } from "htm/preact";
-import { Icon } from "shadcn-htm/icon.js";
+import { Icon } from "htm-ui/icon.js";
 
 function CodeBlock({ children }) {
   return html`
@@ -24,7 +24,7 @@ function Step({ n, title, children }) {
 const IMPORTMAP = `<script type="importmap">
 {
   "imports": {
-    "shadcn-htm/": "https://esm.sh/shadcn-htm/",
+    "htm-ui/": "https://esm.sh/htm-ui/",
     "clsx": "https://esm.sh/clsx@2",
     "tailwind-merge": "https://esm.sh/tailwind-merge@3",
     "htm/preact": "https://esm.sh/htm@3/preact?external=preact",
@@ -40,7 +40,7 @@ const HEAD = `<script type="module" src="https://esm.run/@tailwindcss/browser@4"
 <link rel="stylesheet" href="/packages/ui/ui.css">`;
 
 const USAGE = `import { html, render } from 'htm/preact'
-import { Button } from 'shadcn-htm/button.js'
+import { Button } from 'htm-ui/button.js'
 
 render(html\`<\${Button}>Click me<//>\`, document.getElementById('app'))`;
 
@@ -70,7 +70,7 @@ export function InstallationPage() {
         <//>
 
         <${Step} n=${3} title="Import and render">
-          <p class="text-sm text-muted-foreground">Per-file imports are the primary API: <code>shadcn-htm/&lt;name&gt;.js</code>.</p>
+          <p class="text-sm text-muted-foreground">Per-file imports are the primary API: <code>htm-ui/&lt;name&gt;.js</code>.</p>
           <${CodeBlock}>${USAGE}<//>
         <//>
 
@@ -78,7 +78,7 @@ export function InstallationPage() {
           <${Icon} icon="lucide:terminal" size=${18} className="text-muted-foreground shrink-0 mt-0.5" />
           <div>
             <p class="font-medium">Run the monorepo locally</p>
-            <p class="text-muted-foreground mt-1">From the repo root: <code>bun run dev</code> — then open <code>http://localhost:4123/apps/docs/</code>. For a <code>shadcn.localhost</code> URL, see the Portless setup in the README.</p>
+            <p class="text-muted-foreground mt-1">From the repo root: <code>bun run dev</code> — then open <code>http://localhost:4123/apps/docs/</code>. For a <code>htm-ui.localhost</code> URL, see the Portless setup in the README.</p>
           </div>
         </div>
       </div>

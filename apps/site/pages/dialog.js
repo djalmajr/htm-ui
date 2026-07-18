@@ -1,9 +1,9 @@
 import { html } from "htm/preact"
-import { Button } from "shadcn-htm/button.js"
-import { Input } from "shadcn-htm/input.js"
-import { Field, FieldLabel } from "shadcn-htm/field.js"
-import { Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, openDialog, closeDialog } from "shadcn-htm/dialog.js"
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, openSheet, closeSheet } from "shadcn-htm/sheet.js"
+import { Button } from "htm-ui/button.js"
+import { Input } from "htm-ui/input.js"
+import { Field, FieldLabel } from "htm-ui/field.js"
+import { Dialog, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, openDialog, closeDialog } from "htm-ui/dialog.js"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, openSheet, closeSheet } from "htm-ui/sheet.js"
 
 export function DialogPage() {
   return html`
@@ -14,8 +14,8 @@ export function DialogPage() {
       </div>
 
       <div class="rounded-lg border bg-card p-4">
-        <pre class="text-sm font-mono"><code>import { Dialog, DialogContent, openDialog, closeDialog, ... } from 'shadcn-htm/dialog.js'
-import { Sheet, SheetContent, openSheet, closeSheet, ... } from 'shadcn-htm/sheet.js'</code></pre>
+        <pre class="text-sm font-mono"><code>import { Dialog, DialogContent, openDialog, closeDialog, ... } from 'htm-ui/dialog.js'
+import { Sheet, SheetContent, openSheet, closeSheet, ... } from 'htm-ui/sheet.js'</code></pre>
       </div>
 
       <div class="space-y-6">

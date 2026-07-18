@@ -1,4 +1,4 @@
-// shadcn/button-group.tsx — flex container that joins buttons with no visual gap.
+// HTM UI/button-group.js — flex container that joins buttons with no visual gap.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

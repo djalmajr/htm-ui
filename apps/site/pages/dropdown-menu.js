@@ -1,5 +1,5 @@
 import { html } from "htm/preact"
-import { Button } from "shadcn-htm/button.js"
+import { Button } from "htm-ui/button.js"
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuLabel,
-} from "shadcn-htm/dropdown-menu.js"
+} from "htm-ui/dropdown-menu.js"
 
 export function DropdownMenuPage() {
   return html`
@@ -18,7 +18,7 @@ export function DropdownMenuPage() {
       </div>
 
       <div class="rounded-lg border bg-card p-4">
-        <pre class="text-sm font-mono"><code>import { DropdownMenu, DropdownMenuTrigger, ... } from 'shadcn-htm/dropdown-menu.js'</code></pre>
+        <pre class="text-sm font-mono"><code>import { DropdownMenu, DropdownMenuTrigger, ... } from 'htm-ui/dropdown-menu.js'</code></pre>
       </div>
 
       <div class="space-y-3">

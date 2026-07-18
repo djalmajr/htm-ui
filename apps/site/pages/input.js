@@ -1,9 +1,9 @@
 import { html } from "htm/preact"
-import { Input } from "shadcn-htm/input.js"
-import { Label } from "shadcn-htm/label.js"
-import { Textarea } from "shadcn-htm/textarea.js"
-import { Field, FieldLabel, FieldDescription } from "shadcn-htm/field.js"
-import { Select, SelectItem } from "shadcn-htm/select.js"
+import { Input } from "htm-ui/input.js"
+import { Label } from "htm-ui/label.js"
+import { Textarea } from "htm-ui/textarea.js"
+import { Field, FieldLabel, FieldDescription } from "htm-ui/field.js"
+import { Select, SelectItem } from "htm-ui/select.js"
 
 export function InputPage() {
   return html`
@@ -14,10 +14,10 @@ export function InputPage() {
       </div>
 
       <div class="rounded-lg border bg-card p-4">
-        <pre class="text-sm font-mono"><code>import { Input } from 'shadcn-htm/input.js'
-import { Field, FieldLabel, FieldDescription } from 'shadcn-htm/field.js'
-import { Textarea } from 'shadcn-htm/textarea.js'
-import { Select, SelectItem } from 'shadcn-htm/select.js'</code></pre>
+        <pre class="text-sm font-mono"><code>import { Input } from 'htm-ui/input.js'
+import { Field, FieldLabel, FieldDescription } from 'htm-ui/field.js'
+import { Textarea } from 'htm-ui/textarea.js'
+import { Select, SelectItem } from 'htm-ui/select.js'</code></pre>
       </div>
 
       <div class="space-y-6 max-w-sm">

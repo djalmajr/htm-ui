@@ -1,8 +1,8 @@
 {
   "private": true,
-  "name": "@zomme/shadcn-htm",
+  "name": "@zomme/htm-ui",
   "scripts": {
     "dev": "bunx serve . -l 4123",
-    "dev:portless": "portless shadcn bunx serve ."
+    "dev:portless": "portless htm-ui bunx serve ."
   }
 }

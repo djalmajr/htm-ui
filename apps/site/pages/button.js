@@ -1,5 +1,5 @@
 import { html } from "htm/preact"
-import { Button } from "shadcn-htm/button.js"
+import { Button } from "htm-ui/button.js"
 
 function Section({ title, children }) {
   return html`
@@ -21,7 +21,7 @@ export function ButtonPage() {
       </div>
 
       <div class="rounded-lg border bg-card p-4">
-        <pre class="text-sm font-mono"><code>import { Button } from 'shadcn-htm/button.js'</code></pre>
+        <pre class="text-sm font-mono"><code>import { Button } from 'htm-ui/button.js'</code></pre>
       </div>
 
       <${Section} title="Variants">

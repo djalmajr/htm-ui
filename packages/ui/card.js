@@ -1,4 +1,4 @@
-// shadcn/card.tsx
+// HTM UI/card.js
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 
