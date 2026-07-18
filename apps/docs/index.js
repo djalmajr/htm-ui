@@ -13,7 +13,7 @@ import { HomePage } from "./routes/home.js";
 import { MusicPage } from "./routes/music.js";
 import { SettingsPage } from "./routes/settings.js";
 import { TasksPage } from "./routes/tasks.js";
-import { ChangelogPage, SkillsPage, TypesetPage } from "./routes/docs-pages.js";
+import { ChangelogPage, TypesetPage } from "./routes/docs-pages.js";
 import { CHART_NAV_ITEMS, ChartsPage } from "./routes/charts.js";
 import { DOCS_BASE_PATH, withDocsBase } from "./lib/paths.js";
 
@@ -30,7 +30,6 @@ const PAGES = [
   { url: "/theming", label: "Theming", icon: "lucide:palette", group: "Getting Started", Component: ThemingPage },
   { url: "/dark-mode", label: "Dark mode", icon: "lucide:moon", group: "Getting Started", Component: DarkModePage },
   { url: "/typeset", label: "Typeset", icon: "lucide:type", group: "Getting Started", Component: TypesetPage },
-  { url: "/skills", label: "Skills", icon: "lucide:sparkles", group: "Getting Started", Component: SkillsPage },
   { url: "/changelog", label: "Changelog", icon: "lucide:history", group: "Getting Started", Component: ChangelogPage },
   { url: "/dashboard", label: "Dashboard", icon: "lucide:layout-dashboard", group: "Examples", Component: DashboardPage },
   { url: "/home", label: "Home", icon: "lucide:layout", group: "Examples", Component: HomePage },

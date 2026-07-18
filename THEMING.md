@@ -10,11 +10,27 @@ HTM UI is fully buildless, so theming is just CSS custom properties plus one Tai
 
 The browser build of Tailwind (`@tailwindcss/browser@4`) reads that inline block at runtime, so nothing is precompiled.
 
+## Validate the theme contract
+
+Run the repository check whenever `theme.css` or an app mapping changes:
+
+```bash
+npm run validate:theme
+```
+
+The validator checks that the 33 required tokens exist, that `:root` and `.dark`
+expose the same color contract, and that docs, site, and todo map every semantic
+color plus the four radius utilities. The interactive laboratory at
+`/theming` then exercises the contract in rendered buttons, inputs, cards,
+sidebar surfaces, focus styles, radii, and chart colors.
+
 ## 1. Apply a theme — paste tokens into `theme.css`
 
 Any shadcn/ui or [tweakcn](https://tweakcn.com) theme ships as a `:root { ... }` and `.dark { ... }` pair. To adopt it, **replace the contents of `packages/ui/theme.css` with that theme's `:root` and `.dark` blocks**. That is the only file you touch — components, the Tailwind mapping, and dark mode all keep working because they reference the same token names.
 
 Keep the full token set the components expect: `--radius`, the core colors, `--chart-1..5`, and the `--sidebar-*` group. Most exported themes already include all of them.
+Run `npm run validate:theme` after pasting a theme; do not assume an exported
+palette is compatible until the contract check passes.
 
 ## 2. Each app `<head>` needs the canonical Tailwind block
 
