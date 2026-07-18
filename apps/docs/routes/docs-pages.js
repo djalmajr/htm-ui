@@ -61,21 +61,6 @@ export function TypesetPage() {
   `;
 }
 
-export function SkillsPage() {
-  return html`
-    <${DocsPage} title="Skills" description="Patterns for composing components into useful interfaces." badge="Guides">
-      <div class="grid gap-4 sm:grid-cols-2">
-        ${[
-          ["Compose first", "Build screens from existing primitives before creating custom markup.", "lucide:layers-3"],
-          ["Keep state local", "Use controlled props only when the surrounding app needs to own a value.", "lucide:radio"],
-          ["Design for keyboard", "Every interactive example should remain usable without a pointer.", "lucide:keyboard"],
-          ["Use semantic tokens", "Prefer theme variables so dark mode and custom palettes work automatically.", "lucide:palette"],
-        ].map(([title, text, icon]) => html`<${Card} key=${title}><${CardHeader}><${Icon} icon=${icon} size=${20} className="text-primary" /><${CardTitle} className="text-base">${title}<//><${CardDescription}>${text}<//><//><//>`)}
-      </div>
-    <//>
-  `;
-}
-
 export function RegistryPage() {
   return html`
     <${DocsPage} title="Registry" description="Discover the modules, examples, and source files that make up HTM UI." badge="Reference">

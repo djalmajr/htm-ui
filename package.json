@@ -3,6 +3,7 @@
   "name": "@zomme/htm-ui",
   "scripts": {
     "dev": "bunx serve . -l 4123",
-    "dev:portless": "portless htm-ui bunx serve ."
+    "dev:portless": "portless htm-ui bunx serve .",
+    "validate:theme": "node scripts/validate-theme.mjs"
   }
 }
