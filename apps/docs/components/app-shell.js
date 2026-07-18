@@ -78,7 +78,7 @@ function TopNav({ items, activeSection, basePath, onNavigate }) {
         <${Icon} icon="lucide:blocks" size=${18} className="text-primary" />
         <span class="hidden sm:inline">HTM UI</span>
       </a>
-      <nav aria-label="Primary navigation" class="flex min-w-0 items-center justify-self-center gap-0.5 overflow-x-auto text-sm">
+      <nav aria-label="Primary navigation" class="flex min-w-0 items-center justify-self-center gap-0.5 overflow-x-auto p-1 text-sm">
         ${items.map((item) => {
           const itemUrl = joinBase(basePath, item.url);
           const active = activeSection === item.key;
@@ -88,7 +88,7 @@ function TopNav({ items, activeSection, basePath, onNavigate }) {
               href=${itemUrl}
               aria-current=${active ? "page" : undefined}
               class=${cn(
-                "whitespace-nowrap rounded-md px-2 py-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:px-3",
+                "whitespace-nowrap rounded-md px-2 py-2 text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:px-3",
                 active && "bg-accent font-medium text-foreground",
               )}
               onClick=${(event) => {
