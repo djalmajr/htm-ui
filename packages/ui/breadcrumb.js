@@ -1,4 +1,4 @@
-// shadcn/breadcrumb.tsx
+// HTM UI/breadcrumb.js
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 
@@ -66,9 +66,24 @@ export function BreadcrumbSeparator({ className = "", children }) {
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      class=${cn("[&>svg]:size-3.5", className)}
+      class=${cn("inline-flex size-4 shrink-0 items-center justify-center [&>iconify-icon]:block [&>svg]:size-3.5", className)}
     >
       ${children ?? html`<iconify-icon icon="lucide:chevron-right"></iconify-icon>`}
     </li>
+  `;
+}
+
+export function BreadcrumbEllipsis({ className = "", ...props }) {
+  return html`
+    <span
+      data-slot="breadcrumb-ellipsis"
+      role="img"
+      aria-label="More breadcrumb items"
+      class=${cn("inline-flex size-4 items-center justify-center", className)}
+      ...${props}
+    >
+      <iconify-icon icon="lucide:ellipsis" width="14"></iconify-icon>
+      <span class="sr-only">More</span>
+    </span>
   `;
 }

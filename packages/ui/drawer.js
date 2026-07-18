@@ -1,4 +1,4 @@
-// shadcn/drawer — native <dialog> with slide-from-side. Reuses dialog helpers.
+// HTM UI/drawer — native <dialog> with slide-from-side. Reuses dialog helpers.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

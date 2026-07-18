@@ -1,4 +1,4 @@
-// shadcn/textarea.tsx
+// HTM UI/textarea.js
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

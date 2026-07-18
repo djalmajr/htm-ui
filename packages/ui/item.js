@@ -1,4 +1,4 @@
-// shadcn/item.tsx — list row with media/content/actions.
+// HTM UI/item.js — list row with media/content/actions.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

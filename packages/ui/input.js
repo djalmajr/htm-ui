@@ -1,4 +1,4 @@
-// shadcn/input.tsx
+// HTM UI/input.js
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

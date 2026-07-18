@@ -1,8 +1,17 @@
-// shadcn/popover — uses the native HTML popover API (Chrome 114+, Safari 17+, Firefox 125+).
+// HTM UI/popover — uses the native HTML popover API (Chrome 114+, Safari 17+, Firefox 125+).
 // The trigger carries `popovertarget="<id>"` and the content element has `popover`
-// attribute + matching `id`. No JS positioning needed.
+// attribute + matching `id`. Positioning keeps the top-layer content anchored to its trigger.
 import { html } from "htm/preact";
+import { useEffect, useRef } from "preact/hooks";
 import { cn } from "./lib/utils.js";
+import { positionFloatingContent, setInitialFloatingPosition } from "./lib/floating.js";
+
+function getTrigger(targetId) {
+  const activeElement = document.activeElement;
+  if (activeElement?.getAttribute?.("popovertarget") === targetId) return activeElement;
+  const escapedTargetId = globalThis.CSS?.escape ? CSS.escape(targetId) : targetId.replace(/["\\]/g, "\\$&");
+  return document.querySelector(`[popovertarget="${escapedTargetId}"]`);
+}
 
 // PopoverTrigger is a styled button that opens the popover via its id.
 // Accepts the same variant/size props as Button.
@@ -45,14 +54,53 @@ export function PopoverTrigger({
   `;
 }
 
-export function PopoverContent({ id, className = "", children, ...props }) {
+export function PopoverContent({ id, side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, className = "", children, onBeforeToggle, onToggle, ...props }) {
+  const contentRef = useRef(null);
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!content) return;
+    let animationFrame;
+    const position = (measured = true) => {
+      const trigger = getTrigger(id);
+      if (!trigger) return;
+      const options = { side, align, sideOffset: Number(sideOffset), alignOffset: Number(alignOffset) };
+      if (measured) positionFloatingContent(content, trigger, options);
+      else setInitialFloatingPosition(content, trigger, options);
+    };
+    const handleBeforeToggle = (event) => {
+      if (event.newState === "open") position(false);
+      onBeforeToggle?.(event);
+    };
+    const handleToggle = (event) => {
+      if (event.newState === "open") {
+        position();
+        animationFrame = requestAnimationFrame(() => position());
+      }
+      onToggle?.(event);
+    };
+    const handleViewportChange = () => {
+      if (content.matches(":popover-open")) position();
+    };
+    content.addEventListener("beforetoggle", handleBeforeToggle);
+    content.addEventListener("toggle", handleToggle);
+    window.addEventListener("resize", handleViewportChange);
+    window.addEventListener("scroll", handleViewportChange, true);
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      content.removeEventListener("beforetoggle", handleBeforeToggle);
+      content.removeEventListener("toggle", handleToggle);
+      window.removeEventListener("resize", handleViewportChange);
+      window.removeEventListener("scroll", handleViewportChange, true);
+    };
+  }, [id, side, align, sideOffset, alignOffset, onBeforeToggle, onToggle]);
   return html`
     <div
+      ref=${contentRef}
       id=${id}
       popover="auto"
       data-slot="popover-content"
       class=${cn(
-        "rounded-md border bg-popover p-4 text-popover-foreground shadow-md w-72 m-0",
+        "max-h-[calc(100vh-1rem)] max-w-[calc(100vw-1rem)] overflow-auto rounded-md border bg-popover p-4 text-popover-foreground shadow-md w-72 m-0",
         className,
       )}
       ...${props}

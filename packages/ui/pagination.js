@@ -1,4 +1,4 @@
-// shadcn/pagination — navigation buttons/links.
+// HTM UI/pagination — navigation buttons/links.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

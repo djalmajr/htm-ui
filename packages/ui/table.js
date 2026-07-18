@@ -1,13 +1,16 @@
-// shadcn/table — semantic wrappers over <table>.
+// HTM UI/table — semantic wrappers over <table>.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
+import { ScrollArea } from "./scroll-area.js";
 
 export function Table({ className = "", children, ...props }) {
   return html`
-    <div data-slot="table-container" class="relative w-full overflow-auto">
-      <table data-slot="table" class=${cn("w-full caption-bottom text-sm", className)} ...${props}>
-        ${children}
-      </table>
+    <div data-slot="table-container" class="relative w-full">
+      <${ScrollArea} className="w-full">
+        <table data-slot="table" class=${cn("w-full caption-bottom text-sm", className)} ...${props}>
+          ${children}
+        </table>
+      <//>
     </div>
   `;
 }

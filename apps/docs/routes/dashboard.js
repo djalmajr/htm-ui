@@ -1,14 +1,15 @@
 import { html } from "htm/preact";
-import { Avatar, AvatarFallback } from "shadcn-htm/avatar.js";
-import { Button } from "shadcn-htm/button.js";
+import { Avatar, AvatarFallback } from "htm-ui/avatar.js";
+import { Button } from "htm-ui/button.js";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "shadcn-htm/card.js";
-import { Icon } from "shadcn-htm/icon.js";
+} from "htm-ui/card.js";
+import { Icon } from "htm-ui/icon.js";
+import { ScrollArea } from "htm-ui/scroll-area.js";
 
 function StatCard({ title, value, change, icon }) {
   return html`
@@ -43,7 +44,7 @@ function RecentSale({ name, email, amount }) {
 
 export function DashboardPage() {
   return html`
-    <div class="flex flex-col flex-1 w-full h-full overflow-y-auto p-6 space-y-6">
+    <${ScrollArea} className="flex h-full w-full flex-1 flex-col space-y-6 p-6">
       <div class="flex items-center justify-between">
         <div>
           <p class="text-muted-foreground text-sm">Welcome back, here's your overview.</p>
@@ -102,6 +103,6 @@ export function DashboardPage() {
           <//>
         <//>
       </div>
-    </div>
+    <//>
   `;
 }

@@ -3,9 +3,9 @@
 // selection checkbox, confirmation dialog. All native HTML5.
 
 import { html } from "htm/preact";
-import { Badge } from "shadcn-htm/badge.js";
-import { Button } from "shadcn-htm/button.js";
-import { Checkbox } from "shadcn-htm/checkbox.js";
+import { Badge } from "htm-ui/badge.js";
+import { Button } from "htm-ui/button.js";
+import { Checkbox } from "htm-ui/checkbox.js";
 import {
   Dialog,
   DialogContent,
@@ -15,7 +15,7 @@ import {
   DialogTitle,
   closeDialog,
   openDialog,
-} from "shadcn-htm/dialog.js";
+} from "htm-ui/dialog.js";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,9 +23,11 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "shadcn-htm/dropdown-menu.js";
-import { Icon } from "shadcn-htm/icon.js";
-import { Input } from "shadcn-htm/input.js";
+} from "htm-ui/dropdown-menu.js";
+import { Icon } from "htm-ui/icon.js";
+import { ScrollArea } from "htm-ui/scroll-area.js";
+import { Input } from "htm-ui/input.js";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "htm-ui/table.js";
 
 const TASKS = [
   { id: "TASK-8782", title: "You can't compress the program without quantifying the open-source SSD pixel!", status: "in-progress", priority: "medium", type: "Documentation" },
@@ -56,30 +58,34 @@ function TaskRow({ task }) {
   const status = STATUS_META[task.status];
   const priority = PRIORITY_META[task.priority];
   return html`
-    <tr class="border-b hover:bg-muted/50 transition-colors">
-      <td class="p-2 align-middle"><${Checkbox} /></td>
-      <td class="p-2 align-middle font-mono text-xs text-muted-foreground">${task.id}</td>
-      <td class="p-2 align-middle">
-        <div class="flex items-center gap-2">
+    <${TableRow}>
+      <${TableCell}><${Checkbox} aria-label=${`Select ${task.id}`} /><//>
+      <${TableCell} className="whitespace-nowrap font-mono text-xs text-muted-foreground">${task.id}<//>
+      <${TableCell} className="min-w-0">
+        <div class="flex min-w-0 items-center gap-2">
           <${Badge} variant="outline" className="font-normal">${task.type}<//>
-          <span class="text-sm truncate max-w-md">${task.title}</span>
+          <span class="block min-w-0 truncate text-sm">${task.title}</span>
         </div>
-      </td>
-      <td class="p-2 align-middle">
-        <div class="flex items-center gap-2 text-sm">
+      <//>
+      <${TableCell}>
+        <div class="flex items-center gap-2 whitespace-nowrap text-sm">
           <${Icon} icon=${status.icon} className="text-muted-foreground" />
           <span>${status.label}</span>
         </div>
-      </td>
-      <td class="p-2 align-middle">
-        <div class="flex items-center gap-2 text-sm">
+      <//>
+      <${TableCell}>
+        <div class="flex items-center gap-2 whitespace-nowrap text-sm">
           <${Icon} icon=${priority.icon} className="text-muted-foreground" />
           <span>${priority.label}</span>
         </div>
-      </td>
-      <td class="p-2 align-middle">
+      <//>
+      <${TableCell}>
         <${DropdownMenu}>
-          <${DropdownMenuTrigger} variant="ghost" size="icon">
+          <${DropdownMenuTrigger}
+            variant="ghost"
+            size="icon"
+            aria-label=${`Open actions for ${task.id}`}
+          >
             <${Icon} icon="lucide:more-horizontal" />
           <//>
           <${DropdownMenuContent} align="end">
@@ -93,54 +99,56 @@ function TaskRow({ task }) {
             <//>
           <//>
         <//>
-      </td>
-    </tr>
+      <//>
+    <//>
   `;
 }
 
 export function TasksPage() {
   return html`
-    <div class="flex flex-col flex-1 w-full h-full overflow-y-auto p-6 space-y-6">
+    <${ScrollArea} className="flex h-full w-full flex-1 flex-col gap-6 p-6">
       <div>
         <h2 class="text-2xl font-bold tracking-tight">Tasks</h2>
         <p class="text-muted-foreground text-sm mt-1">Here's a list of your tasks for this month.</p>
       </div>
 
-      <div class="flex items-center gap-2">
-        <${Input} placeholder="Filter tasks..." className="max-w-sm" />
-        <${Button} variant="outline" size="sm">
-          <${Icon} icon="lucide:plus-circle" size=${14} />
-          Status
-        <//>
-        <${Button} variant="outline" size="sm">
-          <${Icon} icon="lucide:plus-circle" size=${14} />
-          Priority
-        <//>
-        <${Button} variant="ghost" size="sm" className="ml-auto">
+      <div class="flex flex-col gap-3 @lg:flex-row @lg:items-center">
+        <div class="flex flex-wrap items-center gap-2">
+          <${Input} placeholder="Filter tasks..." className="min-w-0 flex-1 @sm:max-w-sm" />
+          <${Button} variant="outline" size="sm">
+            <${Icon} icon="lucide:plus-circle" size=${14} />
+            Status
+          <//>
+          <${Button} variant="outline" size="sm">
+            <${Icon} icon="lucide:plus-circle" size=${14} />
+            Priority
+          <//>
+        </div>
+        <${Button} variant="ghost" size="sm" className="self-start @lg:ml-auto @lg:self-auto">
           <${Icon} icon="lucide:settings-2" size=${14} />
           View
         <//>
       </div>
 
-      <div class="rounded-md border">
-        <table class="w-full text-sm">
-          <thead>
-            <tr class="border-b bg-muted/50 text-left">
-              <th class="p-2 w-10"></th>
-              <th class="p-2 font-medium text-muted-foreground">Task</th>
-              <th class="p-2 font-medium text-muted-foreground">Title</th>
-              <th class="p-2 font-medium text-muted-foreground">Status</th>
-              <th class="p-2 font-medium text-muted-foreground">Priority</th>
-              <th class="p-2 w-10"></th>
-            </tr>
-          </thead>
-          <tbody>
+      <div class="min-w-0 max-w-full rounded-md border">
+        <${Table} className="min-w-[40rem] table-fixed @5xl:min-w-[52rem]">
+          <${TableHeader} className="bg-muted/50">
+            <${TableRow}>
+              <${TableHead} className="w-10"><span class="sr-only">Select</span><//>
+              <${TableHead} className="w-24">Task<//>
+              <${TableHead}>Title<//>
+              <${TableHead} className="w-32">Status<//>
+              <${TableHead} className="w-28">Priority<//>
+              <${TableHead} className="w-10"><span class="sr-only">Actions</span><//>
+            <//>
+          <//>
+          <${TableBody}>
             ${TASKS.map((task) => html`<${TaskRow} key=${task.id} task=${task} />`)}
-          </tbody>
-        </table>
+          <//>
+        <//>
       </div>
 
-      <div class="flex items-center justify-between text-sm text-muted-foreground">
+      <div class="flex flex-col gap-3 text-sm text-muted-foreground @sm:flex-row @sm:items-center @sm:justify-between">
         <div>0 of ${TASKS.length} row(s) selected.</div>
         <div class="flex items-center gap-2">
           <${Button} variant="outline" size="sm" disabled>Previous<//>
@@ -160,6 +168,6 @@ export function TasksPage() {
           <//>
         <//>
       <//>
-    </div>
+    <//>
   `;
 }

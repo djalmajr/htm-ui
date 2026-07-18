@@ -1,6 +1,5 @@
-// shadcn/sonner (toast) — static visual for prototypes. For real toasts,
-// implement a small store (Preact signal) or use the native Notifications API.
 import { html } from "htm/preact";
+import { useEffect, useState } from "preact/hooks";
 import { cn } from "./lib/utils.js";
 
 const TOAST_VARIANT = {
@@ -10,7 +9,55 @@ const TOAST_VARIANT = {
   warning: "bg-background text-foreground border border-yellow-500/50",
 };
 
+let nextToastId = 0;
+let toastItems = [];
+const toastListeners = new Set();
+const toastTimers = new Map();
+
+function emitToasts() {
+  const snapshot = [...toastItems];
+  toastListeners.forEach((listener) => listener(snapshot));
+}
+
+function dismissToast(id) {
+  if (id == null) {
+    toastTimers.forEach((timer) => clearTimeout(timer));
+    toastTimers.clear();
+    toastItems = [];
+  } else {
+    clearTimeout(toastTimers.get(id));
+    toastTimers.delete(id);
+    toastItems = toastItems.filter((item) => item.id !== id);
+  }
+  emitToasts();
+}
+
+function createToast(title, options = {}) {
+  const item = typeof title === "object" ? title : { ...options, title };
+  const id = item.id ?? `toast-${++nextToastId}`;
+  toastItems = [...toastItems, { variant: "default", duration: 4000, ...item, id }];
+  emitToasts();
+  if (item.duration !== Infinity) {
+    const timer = setTimeout(() => dismissToast(id), item.duration ?? 4000);
+    toastTimers.set(id, timer);
+  }
+  return id;
+}
+
+export const toast = Object.assign(createToast, {
+  success: (title, options = {}) => createToast(title, { ...options, variant: "success" }),
+  error: (title, options = {}) => createToast(title, { ...options, variant: "error" }),
+  warning: (title, options = {}) => createToast(title, { ...options, variant: "warning" }),
+  dismiss: dismissToast,
+});
+
 export function Toaster({ position = "bottom-right", className = "", children, ...props }) {
+  const [items, setItems] = useState(toastItems);
+  useEffect(() => {
+    toastListeners.add(setItems);
+    setItems([...toastItems]);
+    return () => toastListeners.delete(setItems);
+  }, []);
   const positionClass = {
     "top-left": "top-4 left-4",
     "top-right": "top-4 right-4",
@@ -22,15 +69,24 @@ export function Toaster({ position = "bottom-right", className = "", children, .
   return html`
     <div
       data-slot="toaster"
-      class=${cn("fixed z-50 flex flex-col gap-2 w-full max-w-sm", positionClass, className)}
+      class=${cn("fixed z-50 flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2", positionClass, className)}
       ...${props}
     >
+      ${items.map((item) => html`
+        <${Toast}
+          key=${item.id}
+          variant=${item.variant}
+          title=${item.title}
+          description=${item.description}
+          onDismiss=${() => dismissToast(item.id)}
+        />
+      `)}
       ${children}
     </div>
   `;
 }
 
-export function Toast({ variant = "default", title, description, className = "", children, ...props }) {
+export function Toast({ variant = "default", title, description, dismissible = true, onDismiss, className = "", children, ...props }) {
   return html`
     <div
       role="status"
@@ -47,6 +103,13 @@ export function Toast({ variant = "default", title, description, className = "",
         ${description && html`<div class="text-sm opacity-90">${description}</div>`}
         ${children}
       </div>
+      ${dismissible && onDismiss && html`
+        <button type="button" aria-label="Dismiss notification" class="shrink-0 rounded-sm p-1 text-muted-foreground opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick=${onDismiss}>
+          <iconify-icon icon="lucide:x" width="14"></iconify-icon>
+        </button>
+      `}
     </div>
   `;
 }
+
+export const Sonner = Toaster;

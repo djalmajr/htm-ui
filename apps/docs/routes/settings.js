@@ -1,20 +1,21 @@
 import { html } from "htm/preact";
-import { Button } from "shadcn-htm/button.js";
+import { Button } from "htm-ui/button.js";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "shadcn-htm/card.js";
-import { Input } from "shadcn-htm/input.js";
-import { Label } from "shadcn-htm/label.js";
-import { Separator } from "shadcn-htm/separator.js";
-import { Textarea } from "shadcn-htm/textarea.js";
+} from "htm-ui/card.js";
+import { Input } from "htm-ui/input.js";
+import { Label } from "htm-ui/label.js";
+import { Separator } from "htm-ui/separator.js";
+import { Textarea } from "htm-ui/textarea.js";
+import { ScrollArea } from "htm-ui/scroll-area.js";
 
 export function SettingsPage() {
   return html`
-    <div class="flex flex-col flex-1 w-full h-full overflow-y-auto p-6 space-y-6 max-w-3xl">
+    <${ScrollArea} className="flex h-full w-full flex-1 flex-col space-y-6 p-6">
       <${Card}>
         <${CardHeader}>
           <${CardTitle}>Profile<//>
@@ -59,6 +60,6 @@ export function SettingsPage() {
           </div>
         <//>
       <//>
-    </div>
+    <//>
   `;
 }

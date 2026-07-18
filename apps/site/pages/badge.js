@@ -1,5 +1,5 @@
 import { html } from "htm/preact"
-import { Badge } from "shadcn-htm/badge.js"
+import { Badge } from "htm-ui/badge.js"
 
 export function BadgePage() {
   return html`
@@ -10,7 +10,7 @@ export function BadgePage() {
       </div>
 
       <div class="rounded-lg border bg-card p-4">
-        <pre class="text-sm font-mono"><code>import { Badge } from 'shadcn-htm/badge.js'</code></pre>
+        <pre class="text-sm font-mono"><code>import { Badge } from 'htm-ui/badge.js'</code></pre>
       </div>
 
       <div class="space-y-3">

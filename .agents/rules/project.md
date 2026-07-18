@@ -1,4 +1,4 @@
-# Project Rules — shadcn-htm
+# Project Rules — HTM UI
 
 ## Zero build
 
@@ -22,7 +22,7 @@ This project has NO build step. All code runs directly in the browser as ES modu
 - Use `htm/preact` tagged template literals — never JSX
 - Use `cva` for variant definitions
 - Use `cn()` from `./lib/utils.js` for class merging
-- Follow shadcn/ui conventions: `data-slot` attributes, compound component patterns
+- Follow HTM UI conventions: `data-slot` attributes, semantic HTML, and compound component patterns
 - Export named functions, no default exports
 
 ## Theme
@@ -35,10 +35,10 @@ This project has NO build step. All code runs directly in the browser as ES modu
 ## Apps
 
 - Apps use the same stack: `htm/preact`, `preact-iso`, `@tailwindcss/browser@4`
-- Apps import components via `shadcn-htm/` importmap prefix
+- Apps import components via `htm-ui/` importmap prefix
 - Each app has its own `index.html` with importmap and Tailwind config
 - Serve from monorepo root: `bun run dev` (`bunx serve . -l 4123`) → `http://localhost:4123`. Fixed port avoids collisions.
-- [Portless](https://portless.dev) `shadcn.localhost`: the proxy binds `:80/:443` on the machine that owns the browser (Windows host for a WSL checkout), so it can't be driven from WSL — bridge host-side with `portless alias shadcn 4123`. When the proxy is local, `bun run dev:portless` (`portless shadcn bunx serve .`) runs the server under Portless directly.
+- [Portless](https://portless.dev) `htm-ui.localhost`: the proxy binds `:80/:443` on the machine that owns the browser (Windows host for a WSL checkout), so it can't be driven from WSL — bridge host-side with `portless alias htm-ui 4123`. When the proxy is local, `bun run dev:portless` (`portless htm-ui bunx serve .`) runs the server under Portless directly.
 
 ## Testing
 

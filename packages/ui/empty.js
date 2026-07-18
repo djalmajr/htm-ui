@@ -1,4 +1,4 @@
-// shadcn/empty.tsx — empty state with icon, title and description.
+// HTM UI/empty.js — empty state with icon, title and description.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

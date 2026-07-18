@@ -1,5 +1,5 @@
 import { html } from "htm/preact";
-import { Icon } from "shadcn-htm/icon.js";
+import { Icon } from "htm-ui/icon.js";
 
 function CodeBlock({ children }) {
   return html`

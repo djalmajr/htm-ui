@@ -20,17 +20,25 @@ export function Accordion({ className = "", children, ...props }) {
   `;
 }
 
-export function AccordionItem({ title, open = false, className = "", children, ...props }) {
+export function AccordionItem({ title, open = false, disabled = false, className = "", children, ...props }) {
   return html`
     <details
       data-slot="accordion-item"
+      data-disabled=${disabled ? "true" : undefined}
       open=${open}
-      class=${cn("group", className)}
+      class=${cn("group", disabled && "opacity-50", className)}
       ...${props}
     >
       <summary
         data-slot="accordion-trigger"
-        class="flex items-center justify-between py-4 text-sm font-medium cursor-pointer list-none hover:underline [&::-webkit-details-marker]:hidden"
+        aria-disabled=${disabled ? "true" : undefined}
+        tabindex=${disabled ? -1 : undefined}
+        onClick=${disabled ? (event) => event.preventDefault() : undefined}
+        onKeyDown=${disabled ? (event) => event.preventDefault() : undefined}
+        class=${cn(
+          "flex items-center justify-between py-4 text-sm font-medium list-none [&::-webkit-details-marker]:hidden",
+          disabled ? "cursor-not-allowed" : "cursor-pointer hover:underline",
+        )}
       >
         ${title}
         <iconify-icon

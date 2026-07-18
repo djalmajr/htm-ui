@@ -1,4 +1,4 @@
-// shadcn/label.tsx
+// HTM UI/label.js
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

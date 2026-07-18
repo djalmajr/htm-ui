@@ -1,4 +1,4 @@
-// shadcn/alert-dialog — semantic variant of dialog (role=alertdialog).
+// HTM UI/alert-dialog — semantic variant of dialog (role=alertdialog).
 // Reuses native <dialog>. The `openDialog`/`closeDialog` helpers still work.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";

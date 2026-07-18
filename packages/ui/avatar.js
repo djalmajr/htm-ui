@@ -1,4 +1,4 @@
-// shadcn/avatar.tsx — no Radix
+// HTM UI/avatar.js — no Radix
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

@@ -1,4 +1,4 @@
-// shadcn/field.tsx — wrappers to build forms (FieldSet, Field, FieldLabel, etc.).
+// HTM UI/field.js — wrappers to build forms (FieldSet, Field, FieldLabel, etc.).
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

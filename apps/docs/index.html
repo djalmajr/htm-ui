@@ -2,28 +2,46 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <base href="/apps/docs/">
+    <script>
+      (() => {
+        const isGitHubPages = window.location.hostname.endsWith(".github.io");
+        const projectSegment = window.location.pathname.split("/").filter(Boolean)[0] || "htm-ui";
+        const deploymentPrefix = isGitHubPages ? `/${projectSegment}` : "";
+        const docsBase = isGitHubPages ? `${deploymentPrefix}/` : "/apps/docs/";
+        const uiBase = isGitHubPages ? `${deploymentPrefix}/packages/ui/` : "/packages/ui/";
+        const base = document.createElement("base");
+        base.href = docsBase;
+        document.head.append(base);
+
+        for (const stylesheet of ["theme.css", "ui.css"]) {
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = `${uiBase}${stylesheet}`;
+          document.head.append(link);
+        }
+
+        const importMap = document.createElement("script");
+        importMap.type = "importmap";
+        importMap.textContent = JSON.stringify({
+          imports: {
+            "htm-ui": `${uiBase}index.js`,
+            "htm-ui/": uiBase,
+            "clsx": "https://esm.sh/clsx@2",
+            "tailwind-merge": "https://esm.sh/tailwind-merge@3",
+            "htm/preact": "https://esm.sh/htm@3/preact?external=preact",
+            "preact-iso": "https://esm.sh/preact-iso@2?external=preact",
+            "preact": "https://esm.sh/preact@10",
+            "preact/": "https://esm.sh/preact@10/"
+          }
+        });
+        document.head.append(importMap);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>shadcn-htm — Docs & Components</title>
+    <title>HTM UI — Docs & Components</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script type="module" src="https://esm.run/@tailwindcss/browser@4"></script>
     <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2/dist/iconify-icon.min.js"></script>
-    <link rel="stylesheet" href="/packages/ui/theme.css">
-    <link rel="stylesheet" href="/packages/ui/ui.css">
-    <script type="importmap">
-      {
-        "imports": {
-          "shadcn-htm": "/packages/ui/index.js",
-          "shadcn-htm/": "/packages/ui/",
-          "clsx": "https://esm.sh/clsx@2",
-          "tailwind-merge": "https://esm.sh/tailwind-merge@3",
-          "htm/preact": "https://esm.sh/htm@3/preact?external=preact",
-          "preact-iso": "https://esm.sh/preact-iso@2?external=preact",
-          "preact": "https://esm.sh/preact@10",
-          "preact/": "https://esm.sh/preact@10/"
-        }
-      }
-    </script>
     <style type="text/tailwindcss">
       @custom-variant dark (&:is(.dark *));
 

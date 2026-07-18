@@ -1,4 +1,4 @@
-// shadcn/slider — styled native <input type="range">.
+// HTM UI/slider — styled native <input type="range">.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

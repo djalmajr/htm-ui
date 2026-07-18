@@ -2,7 +2,7 @@
 // Buildless import-graph validator.
 // For every JS module under packages/ui and apps/**, checks that each named
 // import resolves to an actual (transitive) export of the target module.
-// Resolves "shadcn-htm/x.js" via importmap convention, relative paths, and
+// Resolves "htm-ui/x.js" via importmap convention, relative paths, and
 // `export *` re-export chains. Bare CDN specifiers (htm/preact, preact*, clsx,
 // tailwind-merge, preact-iso) are treated as external and skipped.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
@@ -27,8 +27,8 @@ function listJs(dir) {
 // Resolve a module specifier (from `fromFile`) to an absolute file path, or null if external/unresolvable.
 function resolveSpec(spec, fromFile) {
   if (isExternal(spec)) return null;
-  if (spec === "shadcn-htm") return join(UI_DIR, "index.js");
-  if (spec.startsWith("shadcn-htm/")) return join(UI_DIR, spec.slice("shadcn-htm/".length));
+  if (spec === "htm-ui") return join(UI_DIR, "index.js");
+  if (spec.startsWith("htm-ui/")) return join(UI_DIR, spec.slice("htm-ui/".length));
   if (spec.startsWith("./") || spec.startsWith("../")) return resolve(dirname(fromFile), spec);
   return null; // unknown bare specifier
 }

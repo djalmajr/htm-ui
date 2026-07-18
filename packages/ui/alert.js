@@ -1,4 +1,4 @@
-// shadcn/alert.tsx
+// HTM UI/alert.js
 // Same base class as shadcn Alert, with additions for iconify-icon (custom element):
 // shadcn uses :has(>svg) to detect a direct SVG, but iconify-icon keeps the SVG inside
 // the shadow DOM, so :has doesn't catch it. We add has-[>iconify-icon] as a variant

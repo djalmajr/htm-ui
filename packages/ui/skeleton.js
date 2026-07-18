@@ -1,4 +1,4 @@
-// shadcn/skeleton — pulsing placeholder.
+// HTM UI/skeleton — pulsing placeholder.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

@@ -1,4 +1,4 @@
-// shadcn/scroll-area — uses native overflow + thin scrollbar.
+// HTM UI/scroll-area — uses native overflow + thin scrollbar.
 import { html } from "htm/preact";
 import { cn } from "./lib/utils.js";
 

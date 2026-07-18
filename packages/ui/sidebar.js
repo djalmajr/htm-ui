@@ -1,18 +1,38 @@
-// shadcn/sidebar.tsx — static version (no Radix).
+// HTM UI/sidebar.js — static version (no Radix).
 // Reproduces Sidebar (collapsible=none), SidebarHeader, SidebarContent, SidebarFooter,
 // SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton,
 // SidebarTrigger, and SidebarInset.
 
 import { html } from "htm/preact";
+import { createContext } from "preact";
+import { useContext, useState } from "preact/hooks";
 import { cn } from "./lib/utils.js";
 
-export function Sidebar({ collapsed = false, className = "", style = {}, children, ...props }) {
-  const sidebarWidth = collapsed ? "4rem" : "14rem";
+const SidebarContext = createContext(null);
+
+export function SidebarProvider({ defaultOpen = true, open, onOpenChange, className = "", children, ...props }) {
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const isOpen = open !== undefined ? open : internalOpen;
+  const setOpen = (next) => {
+    if (open === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  };
+  return html`
+    <${SidebarContext.Provider} value=${{ open: isOpen, setOpen }}>
+      <div data-slot="sidebar-provider" class=${cn("flex min-h-svh w-full", className)} ...${props}>${children}</div>
+    <//>
+  `;
+}
+
+export function Sidebar({ collapsed, className = "", style = {}, children, ...props }) {
+  const context = useContext(SidebarContext);
+  const isCollapsed = collapsed !== undefined ? collapsed : context ? !context.open : false;
+  const sidebarWidth = isCollapsed ? "4rem" : "14rem";
 
   return html`
     <div
       data-slot="sidebar"
-      data-collapsed=${collapsed ? "true" : "false"}
+      data-collapsed=${isCollapsed ? "true" : "false"}
       class=${cn(
         "bg-sidebar text-sidebar-foreground flex h-full flex-none flex-col border-r border-sidebar-border",
         className,
@@ -171,6 +191,8 @@ export function SidebarMenuButton({
 }
 
 export function SidebarTrigger({ className = "", ...props }) {
+  const context = useContext(SidebarContext);
+  const { onClick, ...buttonProps } = props;
   return html`
     <button
       data-sidebar="trigger"
@@ -179,7 +201,11 @@ export function SidebarTrigger({ className = "", ...props }) {
         "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all hover:bg-accent hover:text-accent-foreground size-8 shrink-0 outline-none",
         className,
       )}
-      ...${props}
+      onClick=${(event) => {
+        context?.setOpen(!context.open);
+        onClick?.(event);
+      }}
+      ...${buttonProps}
     >
       <iconify-icon icon="lucide:panel-left" width="16"></iconify-icon>
       <span class="sr-only">Toggle Sidebar</span>

@@ -1,10 +1,10 @@
-# shadcn-htm
+# HTM UI
 
 **CRITICAL**: Read all *.md files in `.agents/rules/` and `~/.agents/rules/` before starting any task.
 
 ## Project overview
 
-Buildless UI component library for Preact + htm, styled with Tailwind CSS v4. Components follow shadcn/ui patterns but work without any build step. Themes from ui.shadcn.com / tweakcn drop in by swapping `packages/ui/theme.css` (see THEMING.md).
+Web-native UI component library for Preact + htm, styled with Tailwind CSS v4 and distributed as native ES modules without a build step. Compatible token sets from ui.shadcn.com / tweakcn can be adopted by swapping `packages/ui/theme.css` (see THEMING.md).
 
 ## Architecture
 
@@ -17,14 +17,14 @@ Buildless UI component library for Preact + htm, styled with Tailwind CSS v4. Co
 - All components are plain `.js` files using `htm/preact` tagged templates
 - External dependencies use bare specifiers: `htm/preact`, `preact`, `preact/hooks`, `clsx`, `tailwind-merge`
 - Internal imports within `packages/ui/` use relative paths with `.js` extension
-- Components follow shadcn/ui naming: `data-slot` attributes, object-map variants with canonical Tailwind classes, `cn()` for class merging
+- Components follow HTM UI conventions: `data-slot` attributes, object-map variants, semantic HTML, and `cn()` for class merging
 - Apps use `preact-iso` for routing and `@tailwindcss/browser@4` for Tailwind
 
 ## Import patterns
 
 ```js
 // From apps (via importmap)
-import { Button } from 'shadcn-htm/button.js'
+import { Button } from 'htm-ui/button.js'
 
 // Within packages/ui/
 import { cn } from './lib/utils.js'
@@ -34,12 +34,12 @@ import { cn } from './lib/utils.js'
 
 ```bash
 bun run dev          # bunx serve . -l 4123  → http://localhost:4123
-bun run dev:portless # portless shadcn bunx serve .  (when the Portless proxy is local)
+bun run dev:portless # portless htm-ui bunx serve .  (when the Portless proxy is local)
 ```
 
-[Portless](https://portless.dev) maps `shadcn.localhost` to the dev server. The proxy
+[Portless](https://portless.dev) maps `htm-ui.localhost` to the dev server. The proxy
 binds `:80/:443` on the machine that owns the browser (the Windows host for a WSL
-checkout), so bridge it host-side: `portless alias shadcn 4123` → `http://shadcn.localhost`.
+checkout), so bridge it host-side: `portless alias htm-ui 4123` → `http://htm-ui.localhost`.
 One-time: `portless proxy start` + `portless trust`.
 
 <!-- ai-memory:start -->
