@@ -28,7 +28,7 @@ export function HomePage() {
           <pre class="text-sm font-mono overflow-x-auto"><code>${`<script type="importmap">
 {
   "imports": {
-    "htm-ui/": "https://esm.sh/htm-ui/",
+    "htm-ui/": "https://cdn.jsdelivr.net/gh/djalmajr/htm-ui@main/packages/ui/",
     "clsx": "https://esm.sh/clsx@2",
     "tailwind-merge": "https://esm.sh/tailwind-merge@3",
     "htm/preact": "https://esm.sh/htm@3/preact?external=preact",

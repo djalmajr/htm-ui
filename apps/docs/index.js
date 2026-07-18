@@ -6,6 +6,7 @@ import { Icon } from "htm-ui/icon.js";
 import { COMPONENT_LIST, COMPONENT_GROUP_IDS, COMPONENT_NAV_GROUPS, ComponentPage } from "./routes/components.js";
 import { IntroductionPage } from "./routes/introduction.js";
 import { InstallationPage } from "./routes/installation.js";
+import { SkillsPage } from "./routes/skills.js";
 import { ThemingPage } from "./routes/theming.js";
 import { DarkModePage } from "./routes/dark-mode.js";
 import { DashboardPage } from "./routes/dashboard.js";
@@ -27,6 +28,7 @@ const normalize = (p) => p.replace(/\/+$/, "") || BASE;
 const PAGES = [
   { url: "/introduction", label: "Introduction", icon: "lucide:book-open", group: "Getting Started", Component: IntroductionPage },
   { url: "/installation", label: "Installation", icon: "lucide:download", group: "Getting Started", Component: InstallationPage },
+  { url: "/skills", label: "Skills", icon: "lucide:sparkles", group: "Getting Started", Component: SkillsPage },
   { url: "/theming", label: "Theming", icon: "lucide:palette", group: "Getting Started", Component: ThemingPage },
   { url: "/dark-mode", label: "Dark mode", icon: "lucide:moon", group: "Getting Started", Component: DarkModePage },
   { url: "/typeset", label: "Typeset", icon: "lucide:type", group: "Getting Started", Component: TypesetPage },

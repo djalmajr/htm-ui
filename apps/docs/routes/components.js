@@ -1582,7 +1582,7 @@ function CopyPageActions({ markdown }) {
 }
 
 function InstallationSection({ doc }) {
-  const importmap = (doc.modules || [doc.module]).map((module) => `"htm-ui/${module}.js": "https://esm.sh/htm-ui/${module}.js"`).join(",\n    ");
+  const importmap = (doc.modules || [doc.module]).map((module) => `"htm-ui/${module}.js": "https://cdn.jsdelivr.net/gh/djalmajr/htm-ui@main/packages/ui/${module}.js"`).join(",\n    ");
   return html`
     <section id="installation" class="flex flex-col gap-4">
       <div class="flex items-center gap-2">
