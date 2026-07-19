@@ -1,7 +1,7 @@
 // HTM UI application shell with a sidebar, top bar, and scrollable content.
 
 import { html } from "htm/preact";
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { Badge } from "htm-ui/badge.js";
 import { Button } from "htm-ui/button.js";
 import { Input } from "htm-ui/input.js";
@@ -102,10 +102,49 @@ function TopNav({ items, activeSection, basePath, onNavigate }) {
           `;
         })}
       </nav>
-      <div class="flex items-center justify-self-end">
+      <div class="flex shrink-0 items-center justify-self-end gap-1">
+        <${GitHubStars} />
+        <span aria-hidden="true" class="mx-1 h-4 w-px bg-border" />
         <${ThemeToggle} />
       </div>
     </header>
+  `;
+}
+
+function formatStars(value) {
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
+function GitHubStars() {
+  const [stars, setStars] = useState(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("https://api.github.com/repos/djalmajr/htm-ui", {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: controller.signal,
+    })
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error("GitHub request failed")))
+      .then((repository) => setStars(repository.stargazers_count))
+      .catch((error) => {
+        if (error.name !== "AbortError") setStars(null);
+      });
+    return () => controller.abort();
+  }, []);
+  const label = stars === null ? "GitHub" : formatStars(stars);
+  return html`
+    <a
+      href="https://github.com/djalmajr/htm-ui"
+      target="_blank"
+      rel="noreferrer"
+      aria-label=${stars === null ? "HTM UI on GitHub" : `HTM UI on GitHub, ${stars} stars`}
+      class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2 text-xs text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+      <${Icon} icon="lucide:github" size=${16} />
+      <span>${label}</span>
+    </a>
   `;
 }
 
