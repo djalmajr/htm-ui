@@ -14,7 +14,7 @@ function CodeBlock({ children }) {
   `;
 }
 
-const INSTALL = `bunx skills add djalmajr/skills --skill htm-ui`;
+const INSTALL = `bunx skills add djalmajr/htm-ui --skill htm-ui`;
 
 const INSPECT = `node ~/.agents/skills/htm-ui/scripts/htm-ui-info.mjs .`;
 
@@ -47,7 +47,7 @@ export function SkillsPage() {
         <section class="flex flex-col gap-4">
           <div>
             <h2 class="text-xl font-semibold tracking-tight">
-              Install from the official skills repository
+              Install from the HTM UI repository
             </h2>
             <p class="mt-1 text-sm text-muted-foreground">
               The portable skill works with Codex, Claude Code, OpenCode, and other skills.sh-compatible agents.
@@ -56,7 +56,7 @@ export function SkillsPage() {
           <${CodeBlock}>
             ${INSTALL}
           <//>
-          <a href="https://github.com/djalmajr/skills/tree/main/skills/htm-ui" target="_blank" rel="noreferrer" class="w-fit">
+          <a href="https://github.com/djalmajr/htm-ui/tree/main/skills/htm-ui" target="_blank" rel="noreferrer" class="w-fit">
             <${Button} variant="outline">
               <${Icon} icon="lucide:github" size=${16} />
               View skill source

@@ -56,6 +56,16 @@ The per-file path (`htm-ui/<name>.js`) is the primary, documented API. A barrel
 import { Button, Card, Dialog } from 'htm-ui'
 ```
 
+## Agent skill
+
+Install the project-aware HTM UI skill directly from this repository:
+
+```bash
+bunx skills add djalmajr/htm-ui --skill htm-ui
+```
+
+The skill lives in [`skills/htm-ui`](./skills/htm-ui) and provides component-selection, theming, migration, source-inspection, and browser-validation guidance.
+
 ## Monorepo structure
 
 ```
@@ -63,6 +73,7 @@ packages/ui/        Components library
 apps/docs/          Docs: components reference + examples (flagship)
 apps/todo/          Todo app example
 apps/site/          Legacy docs site
+skills/htm-ui/      Project-aware agent skill
 ```
 
 ```bash
